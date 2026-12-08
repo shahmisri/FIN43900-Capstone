@@ -1,0 +1,18 @@
+{
+  "record_status": "BLANK — complete only after a genuine AI interaction and student review",
+  "interaction_source": "",
+  "actual_interaction_date": "",
+  "actual_model_id": "",
+  "exact_prompt": "",
+  "raw_ai_output": "",
+  "validation_results": {
+    "valid": null,
+    "errors": [],
+    "disposition": ""
+  },
+  "claim_challenged_by_student": "",
+  "source_used_to_assess_claim": "",
+  "student_disposition": "",
+  "decision_effect": "",
+  "notes": "No actual AI response or challenged claim has been fabricated."
+}
