@@ -155,10 +155,16 @@ Run the full automated suite from the repository root:
 python -m unittest discover -v
 ```
 
-The final in-workspace and clean-copy runs each executed **36 tests: 36 passed,
-0 failed**. `outputs/final-unittest-results.txt` contains the actual
-in-workspace output. The clean-copy AppTest and local HTTP smoke checks passed
-without an API key and with no application exceptions.
+The final in-workspace and isolated-copy runs each executed **36 tests: 36
+passed, 0 failed**. In addition, the student confirmed a successful cold clone
+of the public GitHub repository on December 8, 2026: after correcting the
+working directory and completing a fresh `requirements.txt` installation,
+all 36 tests passed and Streamlit launched without an API key. The initial
+dependency installation was interrupted, leaving pandas and Streamlit
+unavailable; this was resolved by completing installation in a fresh virtual
+environment. Exact terminal logs, clone commit, package versions, and time of
+day were not supplied. `outputs/final-unittest-results.txt` contains the
+actual in-workspace output; the cold-clone outcome is student-confirmed.
 
 ## Key documentation and records
 
@@ -190,8 +196,9 @@ without an API key and with no application exceptions.
 - AI risk excerpts are selected rather than comprehensive. Deterministic
   validation does not establish semantic correctness. Per-finding historical
   review entries are unavailable; the aggregate review is student-reported.
-- The clean-environment check is a local isolated-copy test, **not** a final
-  GitHub cold-clone test. The latest deliverables have not yet been uploaded.
+- A GitHub cold clone was student-confirmed on December 8, 2026. This does not
+  establish that later local documentation edits were part of the cloned
+  snapshot; see [clean-environment verification](docs/clean-environment-verification.md).
 
 No portfolio implementation is authorized. The investment action is **do not
 authorize implementation or a pilot**; the separate system recommendation is

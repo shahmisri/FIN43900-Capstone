@@ -214,13 +214,22 @@ unchecked in the new session. The bare-mode test harness printed a
 ScriptRunContext warning, not an app error. A local server smoke test returned
 `ok` from `/_stcore/health` and HTTP 200 for the app page.
 
-A separate clean-environment verification was run in a temporary isolated
-copy, using CPython 3.14.4 and dependencies installed only from
-`requirements.txt`. See
-[`docs/clean-environment-verification.md`](clean-environment-verification.md)
-for exact commands, no-key app checks, initial failure/repair record, and the
-final result. This local-copy test is not a GitHub cold-clone test; the latest
-deliverables have not yet been uploaded to GitHub.
+A separate local isolated-copy test used CPython 3.14.4 and dependencies
+installed from `requirements.txt`. Subsequently, the student confirmed a
+successful cold clone of the public
+[FIN43900-Capstone GitHub repository](https://github.com/shahmisri/FIN43900-Capstone)
+on December 8, 2026. Per the student, the clone required correcting the
+working directory after cloning inside the existing project folder; an
+interrupted first dependency install left pandas and Streamlit unavailable.
+After navigating to the correct clone, creating a fresh virtual environment,
+and completing the requirements installation, all 36 tests passed and
+Streamlit launched without an API key. Exact terminal logs, clone commit,
+package versions, and time of day were not supplied, so they are not reported.
+The procedure, initial failures, and confirmed outcome are recorded in
+[`docs/clean-environment-verification.md`](clean-environment-verification.md).
+This confirmation applies to the cloned repository as it existed at that
+time; it does not establish that later local documentation edits were present
+in that clone.
 
 ## 10. Errors, repairs, and remaining limitations
 
@@ -228,8 +237,13 @@ The selected workspace interpreter initially lacked `python-dotenv`; its
 declared dependency was installed through the project requirements before the
 Phase 5B full-suite run. The VS Code test runner initially failed to discover
 the new test file, so the complete suite was run with standard-library
-`unittest discover -v`. Clean-copy details and any clean-run repair are
-recorded separately in the clean-environment report.
+`unittest discover -v`. In the student's later GitHub cold-clone procedure,
+the first dependency installation was interrupted and left pandas and
+Streamlit unavailable; the student reports resolving this with a fresh
+virtual environment and completed installation from `requirements.txt`.
+Exact terminal logs were not supplied. The separate earlier AppTest
+three-second timeout and successful longer-timeout retry are documented in
+the clean-environment report.
 
 Unresolved items remain: CPI + 4% net-cost compliance; calendar-year loss
 limit; starting holdings and turnover; liquidity and settlement; complete

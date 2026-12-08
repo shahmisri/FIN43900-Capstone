@@ -1,59 +1,52 @@
-# Clean-Environment Verification
+# Clean-Environment and GitHub Cold-Clone Verification
 
-## Scope
+## GitHub cold-clone verification
 
-This was a local isolated-copy test, not a GitHub cold-clone test. The latest
-project files have not been manually uploaded to GitHub. The temporary copy
-was created at `.phase7-clean-environment/` inside the repository, excluding
-`.git`, `.env`, and any existing virtual environment. The copy was refreshed
-with the final intended project files before the test.
+**Verification date:** December 8, 2026  
+**Repository:** [shahmisri/FIN43900-Capstone](https://github.com/shahmisri/FIN43900-Capstone)  
+**Evidence basis:** Student-confirmed results. Exact terminal logs, command
+transcripts, clone path, commit hash, and time of day were not provided and
+are not reconstructed here.
 
-## Environment and procedure
+The student confirmed that the public GitHub repository was cloned
+successfully, a fresh Python virtual environment was created, dependencies
+were installed from `requirements.txt`, all **36 automated tests passed**,
+and the Streamlit application launched successfully **without an API key**.
+The preserved historical AI evidence was available without requiring a live
+Purdue API request.
 
-- Operating system: macOS.
-- Python: CPython 3.14.4.
-- Fresh environment: `.phase7-clean-environment/.venv/`.
-- Dependencies were installed from the copied `requirements.txt` only:
+### Initial failures and resolution
 
-  ```bash
-  cd .phase7-clean-environment
-  python3 -m venv .venv
-  .venv/bin/python -m pip install -r requirements.txt
-  ```
+1. The repository was initially cloned inside the existing project folder,
+   which led to an incorrect working-directory path. The student navigated to
+   the correct cloned repository directory.
+2. The initial dependency installation was interrupted, leaving `pandas` and
+   `streamlit` unavailable. The student created a fresh virtual environment,
+   completed dependency installation from `requirements.txt`, reran all 36
+   tests successfully, and launched Streamlit.
 
-- Installation completed successfully. Observed versions included Streamlit
-  1.68.0, pandas 3.1.2, and python-dotenv 1.2.4.
-- No `.env` was copied. The app smoke tests explicitly unset
-  `GENAI_API_KEY` and `GENAI_MODEL`; both were confirmed absent.
-- Automated tests were run using
-  `.venv/bin/python -m unittest discover -v`: **36 passed, 0 failed**.
-- Streamlit AppTest was run with a 30-second harness timeout. It returned zero
-  application exceptions, rendered all seven tabs, showed the preserved
-  `gpt-oss:120b` historical interaction, and left all four review checkboxes
-  unchecked for the new session.
-- A live local server was also started without API credentials. The
-  `/_stcore/health` endpoint returned `ok`; the application page returned HTTP
-  200 with `text/html`. The process was stopped after the check.
-- AppTest emitted Streamlit's bare-mode `ScriptRunContext` warning. It did not
-  correspond to an application exception or prevent rendering.
+No exact commands, installation transcript, package versions, test duration,
+or HTTP health-check result were supplied; none is claimed by this record.
+The exact clock time of the verification is also not recorded.
 
-## First failure and repair
+## Earlier isolated-copy verification
 
-The first AppTest run used its default three-second timeout and failed with
-`RuntimeError: AppTest script run timed out after 3(s)`. The app and its
-dependencies had started; this was a cold-start timeout in the test harness.
-The same test passed when rerun with `timeout=30`. No application source or
-dependency repair was needed for this clean-environment timeout.
+Before the student-confirmed public-repository clone, a separate local
+isolated-copy check was performed. It used CPython 3.14.4 and a fresh virtual
+environment with dependencies installed from `requirements.txt`. That test
+passed 36 tests; no-key AppTest rendered all seven tabs with the new-session
+review checkboxes unchecked, and a local Streamlit server returned `ok` from
+its health endpoint and HTTP 200 for the app page.
 
-Separately, during the earlier Phase 5B work, the selected main interpreter was
-missing the already-declared `python-dotenv` dependency. It was installed
-through the project requirements; the clean virtual environment subsequently
-installed all declared dependencies successfully from `requirements.txt`.
+The first AppTest run in that earlier check hit the harness's default
+three-second timeout. Retrying with a 30-second timeout passed. This was a
+harness timeout, not an application failure.
 
-## Result and boundary
+## Scope and limitations
 
-The isolated-copy tests and no-key application smoke checks passed. Saved
-historical AI evidence rendered without an API request; a new live assessment
-remains optional and user-triggered. This result verifies the local copied
-submission contents only. It does not certify a GitHub cold clone, and it does
-not validate the live Purdue API.
+The GitHub cold-clone outcome above is student-confirmed; this document does
+not claim access to or preservation of the student's terminal logs. It does
+not establish that every local file subsequently changed in this workspace
+was part of the repository at the time of the clone. The live Purdue API was
+not tested as part of the no-key launch. The application remains educational
+decision support, not an approved investment system.
