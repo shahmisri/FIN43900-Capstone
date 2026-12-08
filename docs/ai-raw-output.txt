@@ -1,0 +1,92 @@
+{
+  "risks": [
+    {
+      "risk_id": "R1",
+      "risk_category": "AI infrastructure and capital intensity",
+      "evidence_id": "MSFT-FY26-10K-INFRA-COST",
+      "supporting_quote": "The investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins.",
+      "explanation": "Ongoing investment in AI and cloud infrastructure is expected to raise operating expenses, creating headroom pressure on Microsoft’s operating margin.",
+      "affected_financial_driver": "operating margin",
+      "proposed_stress_test": "Model a scenario where AI‑related capital spending accelerates faster than revenue growth and evaluate the resulting compression of operating margin.",
+      "uncertainty": "High – the pace of AI adoption and cost efficiencies are uncertain.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R2",
+      "risk_category": "AI infrastructure and capital intensity",
+      "evidence_id": "MSFT-FY26-10K-INFRA-SUPPLY",
+      "supporting_quote": "Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.",
+      "explanation": "Supply constraints for land, energy, networking equipment, and GPUs could delay or increase the cost of datacenter expansion, affecting capital spending plans.",
+      "affected_financial_driver": "capital expenditure",
+      "proposed_stress_test": "Introduce a supply‑chain disruption scenario that raises the cost or limits the availability of key datacenter inputs and assess impact on capex budget and cash flow.",
+      "uncertainty": "Medium – supply conditions are subject to regulatory and market dynamics.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R3",
+      "risk_category": "AI infrastructure and capital intensity",
+      "evidence_id": "MSFT-FY26-10K-AI-CAPEX",
+      "supporting_quote": "We will continue to invest in capital expenditures to support growth in our cloud offerings and our investments in AI training and other infrastructure.",
+      "explanation": "Continued high levels of capex to fund cloud and AI training infrastructure may pressure free cash flow generation.",
+      "affected_financial_driver": "capital expenditure",
+      "proposed_stress_test": "Evaluate a scenario where capex growth outpaces operating cash flow, testing the resilience of FCFF under elevated spending levels.",
+      "uncertainty": "High – future AI workload demand and competitive pressure drive capex intensity.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R4",
+      "risk_category": "Competition",
+      "evidence_id": "MSFT-FY26-10K-COMPETITION",
+      "supporting_quote": "Competitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers.",
+      "explanation": "A broad set of competitors across traditional and AI‑first software markets could erode Microsoft’s market share and revenue growth.",
+      "affected_financial_driver": "FCFF growth",
+      "proposed_stress_test": "Simulate a competitive‑intensity scenario where Office and related SaaS adoption rates decline, measuring impact on free cash flow growth.",
+      "uncertainty": "Medium – competitive dynamics evolve with rapid AI product development.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R5",
+      "risk_category": "Operating margin pressure",
+      "evidence_id": "MSFT-FY26-10K-MARGIN",
+      "supporting_quote": "Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.",
+      "explanation": "Investments in AI infrastructure are already weighing on gross margin, indicating potential pressure on overall operating margin if cost efficiencies do not keep pace.",
+      "affected_financial_driver": "operating margin",
+      "proposed_stress_test": "Assess margin sensitivity by applying a modest increase in AI‑related cost base while holding revenue growth constant.",
+      "uncertainty": "Medium – the balance between cost growth and efficiency gains is uncertain.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R6",
+      "risk_category": "Business and cash-flow uncertainty",
+      "evidence_id": "MSFT-FY26-10K-MACRO",
+      "supporting_quote": "Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic.",
+      "explanation": "Macroeconomic and geopolitical volatility can affect overall demand for Microsoft’s offerings, creating uncertainty around revenue and cash‑flow forecasts.",
+      "affected_financial_driver": "FCFF growth",
+      "proposed_stress_test": "Model a macro‑downturn scenario with reduced enterprise IT spending and evaluate the impact on free cash flow generation.",
+      "uncertainty": "High – global economic conditions are inherently unpredictable.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R7",
+      "risk_category": "Cloud growth and demand",
+      "evidence_id": "MSFT-FY26-Q4-AZURE-GROWTH",
+      "supporting_quote": "Azure and other cloud services revenue increased 43%",
+      "explanation": "Rapid Azure growth underpins Microsoft’s revenue outlook, but sustaining such high growth rates may be challenging if market demand softens.",
+      "affected_financial_driver": "FCFF growth",
+      "proposed_stress_test": "Create a cloud‑demand slowdown scenario where Azure revenue growth moderates, and assess the downstream effect on free cash flow.",
+      "uncertainty": "Medium – cloud adoption trends can shift with competitive and pricing pressures.",
+      "requires_human_review": true
+    },
+    {
+      "risk_id": "R8",
+      "risk_category": "Cloud growth and demand",
+      "evidence_id": "MSFT-FY26-Q4-CLOUD-GROWTH",
+      "supporting_quote": "Microsoft Cloud revenue was $59.3 billion and increased 27%, and commercial remaining performance obligation increased 84% to $678 billion.",
+      "explanation": "Strong cloud revenue and performance obligations indicate reliance on continued cloud expansion; any deceleration could materially affect future cash flows.",
+      "affected_financial_driver": "FCFF growth",
+      "proposed_stress_test": "Test the impact of a sustained reduction in cloud revenue growth on the trajectory of commercial performance obligations and free cash flow.",
+      "uncertainty": "Medium – future cloud demand is subject to competitive pricing and enterprise budget cycles.",
+      "requires_human_review": true
+    }
+  ]
+}
