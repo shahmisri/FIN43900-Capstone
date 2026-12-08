@@ -1,0 +1,190 @@
+{
+  "experiment_execution_started_at_local": "2026-12-08T11:55:38-05:00",
+  "pre_run_snapshot": {
+    "verification_phase": "Immediately before the changed-input experiment",
+    "commit": "a0aa9ef47bff9949bf0ccd74b978930c69166e81",
+    "url": "https://github.com/shahmisri/FIN43900-Capstone/commit/a0aa9ef47bff9949bf0ccd74b978930c69166e81",
+    "commit_time": "2026-12-08T11:38:47-05:00",
+    "local_financial_code_and_data_match": true,
+    "prediction_wording_matches_frozen_snapshot": true,
+    "local_lock_metadata_difference": "Local commit hash/URL/date fields were populated; these metadata fields were blank in the frozen file."
+  },
+  "evidence": {
+    "cutoff_date": "2026-12-07",
+    "corporate_valuation_and_reference_price_date": "2026-09-01",
+    "etf_price_observations": "2021-10 through 2026-09",
+    "vt_holdings_observation_date": "2026-09-30",
+    "vt_source_availability_observed_date": "2026-12-07",
+    "vt_retrieval_date": "2026-12-07",
+    "vt_publication_date": null,
+    "dgs10_status": "QUARANTINED — excluded from investment decisions"
+  },
+  "material_financial_inputs": {
+    "fcff_starting_cash_flow_usd_millions": 69446.2199,
+    "fcff_growth_rates_baseline": [0.15, 0.13, 0.11, 0.09, 0.07],
+    "fcff_growth_rates_stressed": [0.13, 0.11, 0.09, 0.07, 0.05],
+    "fcff_wacc": 0.1,
+    "fcff_terminal_growth": 0.03,
+    "fcfe_revenue_growth": [0.12, 0.11, 0.1, 0.09, 0.08],
+    "fcfe_capex_baseline_usd_millions": [
+      120000.0,
+      125000.0,
+      130000.0,
+      135000.0,
+      140000.0
+    ],
+    "fcfe_capex_stressed_usd_millions": [
+      132000.0,
+      137500.0,
+      143000.0,
+      148500.0,
+      154000.0
+    ],
+    "fcfe_operating_expense_ratio_baseline": 0.212,
+    "fcfe_operating_expense_ratio_stressed": 0.232,
+    "fcfe_gross_margin": 0.68,
+    "fcfe_depreciation_rate": 0.123,
+    "historical_msft_reference_price_usd": 501.02,
+    "diluted_shares_millions": 7453.0
+  },
+  "corporate_valuation_results_usd_per_share": {
+    "fcff_baseline": 197.70990504137598,
+    "fcff_growth_stress": 182.6692022252439,
+    "fcfe_baseline": 116.94166684044305,
+    "fcfe_capex_stress": 94.70645734159584,
+    "fcfe_operating_margin_stress": 102.73135983512736,
+    "two_peer_comparable_baseline": 371.3018183872
+  },
+  "portfolio": {
+    "allocation": {
+      "BIL": 0.1,
+      "IEF": 0.1,
+      "LQD": 0.2,
+      "VT": 0.6
+    },
+    "expected_return_from_classroom_assumptions": 0.0658,
+    "volatility_from_classroom_assumptions": 0.09993272737196758,
+    "reserve_allocation_BIL_plus_IEF": 0.2,
+    "candidate_msft_weight_within_vt": 0.033,
+    "indirect_msft_equity_exposure": 0.0198
+  },
+  "integrated_msft_valuation_convergence_scenario": {
+    "baseline_msft_convergence_return": -0.6053852041008823,
+    "changed_msft_convergence_return": -0.6354053685975731,
+    "baseline_portfolio_scenario_impact": -0.01198662704119747,
+    "changed_portfolio_scenario_impact": -0.012581026298231948,
+    "classification": "Hypothetical isolated valuation convergence; not expected return, price forecast, or total portfolio downside."
+  },
+  "stress_test_results_file": "outputs/stress-test-results.json",
+  "stress_test_results": {
+    "fcff_growth": {
+      "baseline_value_usd_per_share": 197.70990504137598,
+      "stressed_value_usd_per_share": 182.6692022252439,
+      "dollar_impact_per_share": -15.040702816132068,
+      "percentage_impact": -0.07607460442097935,
+      "baseline_msft_convergence_return": -0.6053852041008823,
+      "stressed_msft_convergence_return": -0.6354053685975731,
+      "baseline_portfolio_scenario_impact": -0.01198662704119747,
+      "stressed_portfolio_scenario_impact": -0.012581026298231948,
+      "indirect_msft_exposure": 0.0198
+    },
+    "capital_expenditure_fcfe_only": {
+      "baseline_value_usd_per_share": 116.94166684044305,
+      "stressed_value_usd_per_share": 94.70645734159584,
+      "dollar_impact_per_share": -22.23520949884721,
+      "percentage_impact": -0.1901393241571053,
+      "portfolio_impact": null,
+      "portfolio_impact_status": "NOT ESTIMATED — no validated FCFE-to-FCFF bridge"
+    },
+    "operating_margin_fcfe_only": {
+      "baseline_value_usd_per_share": 116.94166684044305,
+      "stressed_value_usd_per_share": 102.73135983512736,
+      "dollar_impact_per_share": -14.210307005315684,
+      "percentage_impact": -0.1215162002496889,
+      "portfolio_impact": null,
+      "portfolio_impact_status": "NOT ESTIMATED — no validated FCFE-to-FCFF bridge"
+    }
+  },
+  "stress_test_review": {
+    "required_coverage": [
+      "FCFF growth stress-test review",
+      "capital-expenditure stress-test review",
+      "operating-margin stress-test review"
+    ],
+    "analyst_review_status": "REVIEWED IN SESSION — historical student review confirmed on 2026-12-08 at approximately 13:11 EST",
+    "historical_review_record": "outputs/analyst-review-2026-12-08.json",
+    "review_scope": "Recorded stress scenarios only; not automatically carried into future app sessions or new scenarios",
+    "review_acknowledgements_persisted": false,
+    "current_new_session_status": "PENDING — analyst must review applicable scenarios in each new session",
+    "portfolio_impact_for_fcfe_sensitivities": "NOT ESTIMATED — no validated FCFE-to-FCFF bridge"
+  },
+  "ai_assessment_and_review": {
+    "source": "Saved live Purdue GenAI API interaction, as reported in the retained record",
+    "model": "gpt-oss:120b",
+    "interaction_date": "2026-12-07",
+    "finding_count": 8,
+    "human_review_status": "COMPLETE — student-reported aggregate",
+    "accepted_findings": 7,
+    "corrected_findings": 1,
+    "local_phase5b_deterministic_validation": "VALIDATED — 8 findings; no new API request made",
+    "per_finding_review_entries": "NOT AVAILABLE",
+    "raw_evidence_file": "outputs/live-ai-interaction-2026-12-07.json"
+  },
+  "cross_component_failure_test": {
+    "missing_holdings_case": "PASS — corporate value remains available; integrated exposure and portfolio impact UNKNOWN",
+    "invalid_source_case": "PASS — corporate value remains available; integrated exposure and portfolio impact UNKNOWN",
+    "holdings_weight_substituted": false,
+    "verified_holdings_dataset_modified": false
+  },
+  "mandate_compliance": {
+    "overall_status": "UNKNOWN",
+    "checkable_results": {
+      "weights_sum_to_100_percent": "PASS",
+      "long_only_allocation": "PASS",
+      "classroom_return_proxy": "PASS — 6.58%; not CPI + 4%",
+      "reserve_minimum": "PASS — 20% allocated to BIL/IEF against 3% minimum",
+      "five_business_day_liquidity": "NOT TESTABLE",
+      "single_issuer_exposure": "NOT TESTABLE",
+      "annual_turnover": "NOT TESTABLE",
+      "cpi_plus_4_net_of_costs": "NOT TESTABLE",
+      "calendar_year_loss_limit": "UNRESOLVED"
+    }
+  },
+  "investment_action": "Do not authorize implementation or a pilot",
+  "investment_recommendation": "Do not authorize implementation or a pilot",
+  "system_approval_recommendation": "DEFER",
+  "system_approval_status": "NOT APPROVED — material mandate requirements remain unknown",
+  "automated_validation": {
+    "command": "/usr/local/bin/python3 -m unittest discover -v",
+    "tests_run": 36,
+    "passed": 36,
+    "failed": 0,
+    "status": "PASS",
+    "actual_output_file": "outputs/final-unittest-results.txt",
+    "clean_copy_test": "PASS — 36 passed, 0 failed using a fresh CPython 3.14.4 virtual environment installed from requirements.txt"
+  },
+  "streamlit_smoke_test": {
+    "method": "Streamlit AppTest and local HTTP smoke test; GENAI_API_KEY and GENAI_MODEL unset",
+    "status": "PASS",
+    "application_exceptions": [],
+    "rendered_tabs": 7,
+    "default_checkboxes": 4,
+    "historical_interaction_rendered": true,
+    "new_session_review_checkboxes_unchecked": true,
+    "health_endpoint": "ok",
+    "application_page_http_status": 200,
+    "initial_harness_failure": "Default AppTest 3-second timeout; passed with 30-second timeout.",
+    "note": "The harness printed a bare-mode ScriptRunContext warning; no application exception occurred."
+  },
+  "unresolved_limitations": [
+    "CPI + 4% net-cost objective compliance.",
+    "Calendar-year loss limit and breach procedure.",
+    "Starting holdings and turnover measurement.",
+    "Liquidity and settlement verification.",
+    "Complete issuer look-through, including LQD bond exposure.",
+    "FCFF/FCFE reconciliation.",
+    "Historical valuation staleness and the September 1, 2026 reference price.",
+    "Aggregate student-reported AI review is retained, but detailed per-finding review entries are unavailable.",
+    "No portfolio implementation is authorized."
+  ]
+}

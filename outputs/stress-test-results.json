@@ -1,0 +1,147 @@
+{
+  "experiment_execution_started_at_local": "2026-12-08T11:55:38-05:00",
+  "evidence_cutoff": "2026-12-07",
+  "pre_run_snapshot": {
+    "verification_phase": "Immediately before the changed-input experiment",
+    "commit": "a0aa9ef47bff9949bf0ccd74b978930c69166e81",
+    "url": "https://github.com/shahmisri/FIN43900-Capstone/commit/a0aa9ef47bff9949bf0ccd74b978930c69166e81",
+    "commit_time": "2026-12-08T11:38:47-05:00",
+    "local_financial_code_and_data_match": true,
+    "differences": [
+      "The local locked-changed-input.md had commit metadata populated while those metadata fields were blank in the frozen snapshot; prediction wording matched."
+    ]
+  },
+  "execution_method": {
+    "function": "scenarios.fcff_growth_stress_test",
+    "arguments": {
+      "growth_shift": -0.02,
+      "holdings_evidence": "verified data/vt_holdings.json"
+    },
+    "locked_runner_used": false,
+    "ai_off_authorship_attested": false,
+    "reason": "The locked runner requires an AI-off student-authorship attestation; none was supplied."
+  },
+  "financial_inputs": {
+    "reference_price_usd_per_share": 501.02,
+    "reference_price_date": "2026-09-01",
+    "fcff_starting_cash_flow_usd_millions": 69446.2199,
+    "fcff_growth_rates_baseline": [0.15, 0.13, 0.11, 0.09, 0.07],
+    "fcff_growth_rates_changed": [0.13, 0.11, 0.09, 0.07, 0.05],
+    "fcff_wacc": 0.1,
+    "fcff_terminal_growth": 0.03,
+    "non_operating_cash_usd_millions": 76843.0,
+    "debt_usd_millions": 40294.0,
+    "diluted_shares_millions": 7453.0,
+    "fcfe_capex_baseline_usd_millions_fy2027_fy2031": [
+      120000.0,
+      125000.0,
+      130000.0,
+      135000.0,
+      140000.0
+    ],
+    "fcfe_capex_stressed_usd_millions_fy2027_fy2031": [
+      132000.0,
+      137500.0,
+      143000.0,
+      148500.0,
+      154000.0
+    ],
+    "fcfe_operating_expense_ratio_baseline": 0.212,
+    "fcfe_operating_expense_ratio_stressed": 0.232,
+    "fcfe_gross_margin_held_constant": 0.68,
+    "fcfe_depreciation_rate_held_constant": 0.123,
+    "fcfe_cost_of_equity": 0.1,
+    "fcfe_terminal_growth": 0.03
+  },
+  "changed_input_experiment": {
+    "scenario": "FCFF growth parallel shift",
+    "classification": "Illustrative sensitivity, not a forecast",
+    "baseline_fcff_intrinsic_value_usd_per_share": 197.70990504137598,
+    "changed_fcff_intrinsic_value_usd_per_share": 182.6692022252439,
+    "valuation_difference_usd_per_share": -15.040702816132068,
+    "valuation_difference_percent_of_baseline": -7.607460442097935,
+    "baseline_msft_convergence_return": -0.6053852041008823,
+    "changed_msft_convergence_return": -0.6354053685975731,
+    "convergence_return_change_percentage_points": -3.002016449669087,
+    "indirect_msft_equity_exposure_baseline": 0.0198,
+    "indirect_msft_equity_exposure_changed": 0.0198,
+    "baseline_portfolio_scenario_impact": -0.01198662704119747,
+    "changed_portfolio_scenario_impact": -0.012581026298231948,
+    "portfolio_impact_change_percentage_points": -0.05943992570344777,
+    "portfolio_scenario_status": "CALCULATED — hypothetical isolated valuation convergence only",
+    "prediction_direction_matched": true,
+    "investment_action": "Do not authorize implementation or a pilot",
+    "system_verdict_baseline": "DEFER",
+    "system_verdict_changed": "DEFER",
+    "system_approval_status": "NOT APPROVED — material mandate requirements remain unknown"
+  },
+  "capital_expenditure_stress": {
+    "scenario": "Each forecast year's capex increased by 10% relative to baseline",
+    "valuation_method": "Existing FCFE pro-forma only",
+    "baseline_capex_usd_millions_fy2027_fy2031": [
+      120000.0,
+      125000.0,
+      130000.0,
+      135000.0,
+      140000.0
+    ],
+    "stressed_capex_usd_millions_fy2027_fy2031": [
+      132000.0,
+      137500.0,
+      143000.0,
+      148500.0,
+      154000.0
+    ],
+    "baseline_fcfe_value_usd_per_share": 116.94166684044305,
+    "stressed_fcfe_value_usd_per_share": 94.70645734159584,
+    "valuation_difference_usd_per_share": -22.23520949884721,
+    "valuation_difference_percent_of_baseline": -19.01393241571053,
+    "portfolio_scenario_impact": null,
+    "portfolio_impact_status": "NOT ESTIMATED — no validated FCFE-to-FCFF bridge"
+  },
+  "operating_margin_stress": {
+    "scenario": "Operating margin reduced by 2 percentage points through operating-expense ratio",
+    "valuation_method": "Existing FCFE pro-forma only",
+    "baseline_operating_expense_ratio": 0.212,
+    "stressed_operating_expense_ratio": 0.232,
+    "change_percentage_points": 2.0,
+    "gross_margin_held_constant": 0.68,
+    "depreciation_rate_held_constant": 0.123,
+    "baseline_fcfe_value_usd_per_share": 116.94166684044305,
+    "stressed_fcfe_value_usd_per_share": 102.73135983512736,
+    "valuation_difference_usd_per_share": -14.210307005315684,
+    "valuation_difference_percent_of_baseline": -12.15162002496889,
+    "portfolio_scenario_impact": null,
+    "portfolio_impact_status": "NOT ESTIMATED — no validated FCFE-to-FCFF bridge"
+  },
+  "cross_component_failure_test": {
+    "verified_holdings_dataset_modified": false,
+    "missing_evidence_case": {
+      "test_passed": true,
+      "corporate_fcff_value_usd_per_share_remained_available": 197.70990504137598,
+      "integrated_msft_exposure": null,
+      "integrated_portfolio_scenario_impact": null,
+      "scenario_status": "UNKNOWN — valid dated VT holdings evidence is unavailable",
+      "holdings_weight_substituted": false
+    },
+    "invalid_source_evidence_case": {
+      "test_passed": true,
+      "corporate_fcff_value_usd_per_share_remained_available": 197.70990504137598,
+      "integrated_msft_exposure": null,
+      "integrated_portfolio_scenario_impact": null,
+      "scenario_status": "UNKNOWN — valid dated VT holdings evidence is unavailable",
+      "holdings_weight_substituted": false
+    },
+    "committee_gate": {
+      "investment_action": "Do not authorize implementation or a pilot",
+      "system_verdict": "DEFER",
+      "system_approval_status": "NOT APPROVED"
+    }
+  },
+  "methodology_limitations": [
+    "FCFF and FCFE use distinct cash-flow definitions and remain unreconciled.",
+    "Capital-expenditure and operating-margin stresses are FCFE-only and are not passed into the FCFF-based portfolio integration.",
+    "The FCFF convergence scenario uses the historical 2026-09-01 price and is neither a price forecast, expected return, nor total-portfolio downside estimate.",
+    "All stresses are illustrative assumptions, not forecasts or AI-generated probabilities."
+  ]
+}

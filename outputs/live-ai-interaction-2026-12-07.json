@@ -1,5 +1,5 @@
 {
-  "record_status": "PARTIAL — genuine raw response and exact prompt preserved; detailed validation report and per-finding review records remain unavailable",
+  "record_status": "PARTIAL — genuine raw response and exact prompt preserved; the contemporaneous full validation report and per-finding review records remain unavailable",
   "interaction_source": "live Purdue GenAI API, as reported by the student",
   "actual_interaction_date": "2026-12-07",
   "actual_model_id": "gpt-oss:120b",
@@ -124,10 +124,11 @@
   },
   "required_stress_test_coverage": "OUTSTANDING — not marked complete",
   "limitations": [
-    "The raw model response is unavailable in inspected files.",
+    "The contemporaneous full model validation report is unavailable in inspected files; Phase 5B performed a separate deterministic revalidation of the saved response.",
     "Only the exact prompt and aggregate review facts supplied by the student were available for preservation.",
     "No individual risk records or exact review wording were fabricated."
   ],
+  "phase5b_metadata_correction": "The original saved raw_ai_response field and docs/ai-raw-output.txt were present; earlier limitation text stating the raw response was unavailable was inaccurate. The exact_prompt and raw_ai_response evidence fields were not changed.",
   "raw_ai_response_source_file": "docs/ai-raw-output.txt",
   "raw_ai_response_sha256": "99d46bca93568d62601be24bc4b45cb2751aec95a7397de5a58f97e52aac5fcc"
 }
