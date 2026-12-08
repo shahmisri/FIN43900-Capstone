@@ -7,8 +7,11 @@ source-grounded qualitative risk channels and derives which analyst stress-test
 reviews are required. Python owns calculations, source/date checks, controlled
 vocabularies, and the mandate gate. A valid response is not a correct
 interpretation; the student must semantically review each claim. No AI output
-can override a failed or unknown portfolio mandate check. No AI response has
-been generated or reviewed as part of this implementation.
+can override a failed or unknown portfolio mandate check. A genuine December 7,
+2026 Purdue interaction is preserved in
+`outputs/live-ai-interaction-2026-12-07.json`; displaying it does not replay a
+live interaction. The aggregate historical review is student-reported, and
+detailed per-finding review entries are unavailable.
 
 The component does not set financial assumptions, probabilities, stock prices,
 portfolio weights, or investment recommendations. The student owns the
@@ -80,9 +83,13 @@ support.
 
 Accepted driver categories map deterministically to required scenario coverage:
 FCFF growth, operating margin, capital expenditure, and discount-rate
-sensitivity. They are coverage requests, not executed or numerically
-specified stress scenarios. Phase 3 does not execute changed-input tests.
-Decision-use eligibility remains blocked while coverage is outstanding.
+sensitivity. Phase 5B executed illustrative FCFF-growth, capex, and margin
+sensitivities; capex and margin outputs remain FCFE-only because no justified
+FCFE-to-FCFF bridge exists. Historical student review of those three scenarios
+was confirmed on December 8, 2026, but acknowledgements are session-only and
+must not be carried into new analyses. Decision-use eligibility for a new app
+session remains blocked until applicable coverage is reviewed again; mandate
+unknowns remain independently blocking.
 
 ## Human review
 
@@ -110,9 +117,10 @@ actual Purdue model interactions and are not displayed as assessment results.
   materiality.
 - The controlled vocabulary and number detector are conservative rules, not a
   semantic proof system. Human review remains mandatory.
-- AI-required stress tests are not run in this phase, and no stress-test
-  coverage can be marked complete in the current app.
+- Calculations alone do not mark AI-required stress-test coverage reviewed.
+  New app sessions require fresh analyst acknowledgements.
 - Portfolio mandate requirements remain unknown or unresolved, including CPI
   plus 4% net-of-cost compliance, the loss limit, liquidity/settlement, starting
   holdings/turnover, and complete issuer look-through.
-- No complete cold-clone test has been performed.
+- A clean-environment test in an isolated local copy is documented in
+  `docs/clean-environment-verification.md`; it is not a GitHub cold-clone test.

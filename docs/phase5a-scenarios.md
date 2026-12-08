@@ -65,42 +65,15 @@ An unknown mandate status always returns DEFER and a do-not-authorize action.
 The current mandate still has unknown material requirements; no implementation
 or pilot is authorized.
 
-## Lock-before-run command sequence
+## Lock-before-run procedure (historical Phase 5A instruction)
 
-From the repository root (`/Users/misrishah/FIN43900-Fall2026`):
-
-1. Open and fill only the prediction/selection/expected-effect fields in the
-   template, using the student's own AI-off reasoning:
-
-   ```bash
-   code classrepo/TICKER-research/Capstone/docs/locked-changed-input.md
-   ```
-
-2. Before running any changed-input code, commit and push that locked prediction:
-
-   ```bash
-   git add classrepo/TICKER-research/Capstone/docs/locked-changed-input.md
-   git commit -m "Lock student changed-input prediction"
-   git push origin HEAD
-   git rev-parse HEAD
-   ```
-
-3. Copy the full 40-character hash printed by `git rev-parse HEAD` into
-   “Pre-run GitHub commit hash” in the record. Then commit and push that hash
-   reference before executing any scenario:
-
-   ```bash
-   git add classrepo/TICKER-research/Capstone/docs/locked-changed-input.md
-   git commit -m "Record pre-run prediction lock hash"
-   git push origin HEAD
-   ```
-
-Do not run any changed-input function until the student has made and reviewed
-the lock and both commits are available on GitHub. The prediction is not to be
-drafted by ChatGPT.
-
-These are instructions for a later student-controlled phase; no commit, push,
-or scenario execution was performed for Phase 5A.
+The original procedure required the prediction to be committed to GitHub
+before scenario execution. Phase 5B later verified frozen commit
+`a0aa9ef47bff9949bf0ccd74b978930c69166e81` and executed the underlying
+scenario function without an AI-off authorship attestation. The original
+prediction wording remains in
+[`locked-changed-input.md`](locked-changed-input.md). Phase 7 makes no commit
+or push and does not change the frozen GitHub snapshot.
 
 ## AI interaction evidence preservation
 
@@ -111,12 +84,24 @@ The prior on-disk generic review file remained blank; app code showed live
 assessment and review details stored only in Streamlit `session_state`, with no
 disk persistence. The student-reported model/date, validation status,
 eight-review aggregate, and R1 correction are preserved as reported. The
-actual raw response, complete validator report, and per-finding review entries
-were not found and were not reconstructed. The provided correction is
+actual raw response is preserved in the JSON record and
+[`ai-raw-output.txt`](ai-raw-output.txt). The contemporaneous complete
+validator report and per-finding review entries were not found and were not
+reconstructed. The provided correction is
 identified as drafted with ChatGPT assistance and recorded by the student, not
 as an AI-off student response.
 
+### Phase 5B evidence update
+
+Subsequent inspection of the retained interaction JSON found its saved
+`raw_ai_response` field. Phase 5B displayed that original saved response
+without regenerating it and locally revalidated it against the retained
+evidence. The aggregate human-review summary remains student-reported, and
+detailed per-finding review entries remain unavailable.
+
 ## Verification scope
 
-Only Python syntax for `scenarios.py` is checked in Phase 5A, as requested.
-The stress-test functions and prepared cross-component tests are not run.
+Phase 5A checked Python syntax only; the stress-test functions and prepared
+cross-component tests were not run in that phase. Phase 5B later executed the
+requested sensitivities and failure tests; see
+[`phase5b-verification.md`](phase5b-verification.md).
