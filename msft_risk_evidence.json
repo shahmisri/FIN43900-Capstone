@@ -1,0 +1,102 @@
+{
+  "committee_evidence_cutoff": "2026-12-07",
+  "source_note": "Only excerpts inspected in Microsoft FY2026 official disclosures are included. Filing/publication date is 2026-07-29; source retrieval was verified on 2026-12-07. The evidence supports risk identification, not a financial forecast.",
+  "evidence": [
+    {
+      "evidence_id": "MSFT-FY26-10K-INFRA-COST",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Form 10-K, Annual Report, Item 1A — Risk Factors, competition and infrastructure costs",
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Item 1A, Risk Factors — competition, macroeconomic factors, and cloud/AI infrastructure",
+      "source_excerpt": "The investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins.",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-10K-INFRA-SUPPLY",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Form 10-K, Annual Report, Item 1A — Risk Factors",
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Item 1A, Risk Factors — datacenter infrastructure dependencies",
+      "source_excerpt": "Our datacenters depend on the availability of permitted and buildable land, predictable energy, networking supplies, and servers, including graphics processing units and other components.",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-10K-AI-CAPEX",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Form 10-K, Annual Report, Item 7 — Management's Discussion and Analysis",
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Item 7, Management's Discussion and Analysis — Other Planned Uses of Capital",
+      "source_excerpt": "We will continue to invest in capital expenditures to support growth in our cloud offerings and our investments in AI training and other infrastructure.",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-10K-COMPETITION",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Form 10-K, Annual Report, Item 1 — Business",
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Item 1, Business — Competition",
+      "source_excerpt": "Competitors to Office include software and global application vendors, web-based and mobile application companies, AI-first application companies, as well as local application developers.",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-10K-MARGIN",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Form 10-K, Annual Report, Item 7 — Management's Discussion and Analysis",
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Item 7, Management's Discussion and Analysis — FY2026 compared with FY2025",
+      "source_excerpt": "Gross margin percentage decreased slightly driven by continued investments in AI infrastructure and growing AI product usage, offset in part by efficiency gains across the Microsoft Cloud.",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-10K-MACRO",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Form 10-K, Annual Report, Item 1A — Risk Factors",
+      "source_url": "https://www.microsoft.com/investor/reports/ar26/index.html",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Item 1A, Risk Factors — macroeconomic and geopolitical factors",
+      "source_excerpt": "Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic.",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-Q4-AZURE-GROWTH",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Q4 earnings release",
+      "source_url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Quarterly Results — Business Highlights, Intelligent Cloud",
+      "source_excerpt": "Azure and other cloud services revenue increased 43%",
+      "verification_status": "verified"
+    },
+    {
+      "evidence_id": "MSFT-FY26-Q4-CLOUD-GROWTH",
+      "company": "Microsoft Corporation",
+      "source_document": "Microsoft FY2026 Q4 earnings release",
+      "source_url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q4/press-release-webcast",
+      "filing_or_publication_date": "2026-07-29",
+      "source_availability_observed_date": "2026-12-07",
+      "retrieval_date": "2026-12-07",
+      "section_or_page": "Business Highlights",
+      "source_excerpt": "Microsoft Cloud revenue was $59.3 billion and increased 27%, and commercial remaining performance obligation increased 84% to $678 billion.",
+      "verification_status": "verified"
+    }
+  ]
+}

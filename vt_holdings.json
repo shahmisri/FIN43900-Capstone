@@ -1,0 +1,22 @@
+{
+  "fund": "Vanguard Total World Stock ETF",
+  "ticker": "VT",
+  "holding": "Microsoft Corp.",
+  "reported_weight_percent": 3.3,
+  "weight_decimal": 0.033,
+  "weight_precision": "Reported rounded to one decimal percentage point; decimal is an exact conversion of 3.3%, not additional precision.",
+  "document_code": "F3141_092026",
+  "page": 2,
+  "holdings_observation_date": "2026-09-30",
+  "publication_date": null,
+  "pdf_metadata_creation_date": "2026-10-15 07:04:40",
+  "source_url": "https://workplace.vanguard.com/assets/corp/fund_communications/pdf_publish/us-products/fact-sheet/F3141.pdf",
+  "source_available_date": "2026-12-07",
+  "retrieval_date": "2026-12-07",
+  "evidence_reviewed_by": "ChatGPT",
+  "evidence_review_date": "2026-12-07",
+  "verification_status": "verified",
+  "verification_note": "Official Vanguard PDF retrieved from the cited URL. Page 1 states As of September 30, 2026; page 2 lists Microsoft Corp. at 3.3% of total net assets. URL returned HTTP 200 on 2026-12-07 and the PDF contained two pages. PDF metadata creation timestamp is not treated as publication date.",
+  "proposed_committee_evidence_cutoff": "2026-12-07",
+  "cutoff_status": "proposed; subject to verification of source availability"
+}
