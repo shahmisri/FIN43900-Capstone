@@ -11,3 +11,7 @@ outputs/*
 !outputs/ai-interaction-review.json
 !outputs/phase3-unittest-results.txt
 !outputs/live-ai-interaction-2026-12-07.json
+!outputs/analyst-review-2026-12-08.json
+!outputs/final-unittest-results.txt
+!outputs/stress-test-results.json
+!outputs/visible_output.json

@@ -1,34 +1,75 @@
-# Integrated Corporate Valuation and Portfolio Risk Decision System: Meridian Foundation
+# Meridian Foundation Integrated Financial Analysis
 
-## Disclosures
+**AI-use disclosure:** I used Purdue GenAI (`gpt-oss:120b`) on December 7,
+2026, to analyze verified Microsoft disclosures and identify risk channels.
+ChatGPT and GitHub Copilot supported code adaptation, implementation, testing,
+documentation, and validation. The historical prompt and raw output are
+preserved; this system does not delegate the investment decision to AI.
 
-**AI-use disclosure:** AI assisted with the repository audit, adaptation and
-verification work, implementation and testing of this capstone scaffold, and
-preparation of source-grounded prompts and validation logic. The authenticated
-Purdue model list was checked, but no chat completion or AI risk response was
-requested during implementation. Offline AI tests use synthetic fixtures only.
-No API credentials, market observations, holdings, model results, validation
-evidence, prediction, or AI interaction were fabricated. The analysis,
-interpretation, validation, and investment decision belong to the student.
-This project is for education and is not investment advice.
+**The analysis and decision belong to me as the student; this is educational
+work and not investment advice.**
 
-The analysis, verification, interpretation, and investment decision belong to
-the student. This educational project is not investment advice.
+## Project purpose
 
-## Status
+This capstone connects a Microsoft corporate valuation with Meridian
+Foundation's ETF portfolio analysis. It is an educational decision-support
+prototype for a student analyst and investment committee—not a trading system,
+forecast engine, or approved investment product. Corporate value, portfolio
+allocation, evidence quality, analyst review, and mandate checks are shown
+separately so an unknown input cannot silently become an approval.
 
-Phase 3 adds source-grounded AI risk assessment, output validation, and a
-student-review gate. Phase 5A prepares separate FCFF-growth and FCFE-only
-capex/margin stress-test functions and a blank changed-input lock template.
-These stress-test functions have not been run. AI findings do not make
-calculations or investment decisions. Required analyst stress-test coverage
-remains outstanding, mandate requirements remain unresolved, and the
-application does not authorize implementation. The student's AI-off prediction
-and formal changed-input experiment remain unexecuted.
+## Final committee position
 
-## Setup and launch
+- **Investment action:** Do not authorize implementation or a pilot.
+- **System approval recommendation:** **DEFER**.
+- **System approval status:** NOT APPROVED — material mandate requirements
+  remain unknown.
+- Analyst review of the three recorded stress scenarios was
+  confirmed complete by the student on December 8, 2026, at approximately
+  1:11 PM EST. It is a historical review of those scenarios; new sessions and
+  new scenarios require fresh analyst review.
 
-From the `classrepo/TICKER-research/Capstone` directory:
+## Verified results
+
+The corporate snapshot and reference price are dated September 1, 2026. They
+are historical—not current market values.
+
+| Result | Verified value |
+|---|---:|
+| FCFF DCF baseline | $197.709905/share |
+| FCFE pro-forma baseline | $116.941667/share |
+| Two-peer median P/E | $371.301818/share |
+| Candidate allocation | BIL 10%, IEF 10%, LQD 20%, VT 60% |
+| Model return / volatility | 6.58% / 9.99327% |
+| BIL + IEF reserve | 20% |
+| Indirect MSFT equity exposure through VT | 1.98% |
+| Baseline isolated MSFT valuation-convergence impact | −1.19866% of portfolio |
+
+The candidate return and volatility are classroom-assumption calculations;
+they do not establish the actual CPI + 4% net-of-costs mandate. The convergence
+scenario uses the September 1 reference price and is not an expected return,
+price forecast, or estimate of total portfolio downside.
+
+Phase 5B's illustrative sensitivities resulted in:
+
+- FCFF growth rates reduced by 2 percentage points in each of five years:
+  FCFF value $197.709905 to $182.669202/share (−7.60746%); isolated portfolio
+  impact −1.19866% to −1.25810%.
+- Each forecast-year capex increased by 10%: FCFE value $116.941667 to
+  $94.706457/share (−19.01393%).
+- Operating margin reduced by 2 percentage points in the existing FCFE
+  pro-forma: FCFE value $116.941667 to $102.731360/share (−12.15162%).
+
+Capex and operating-margin scenarios remain FCFE-only and are not passed into
+the FCFF-based portfolio integration. None of these illustrative changes is a
+forecast or AI-generated probability.
+
+## Requirements and installation
+
+**Python version tested:** CPython 3.14.4 in the clean-environment procedure.
+Other versions may work but were not certified in this validation.
+
+From the repository root, following the tested setup:
 
 ```bash
 python3 -m venv .venv
@@ -37,92 +78,121 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`, then run the
-same installation and launch commands. Streamlit prints the local URL. Stop it
-with Control+C.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`, then run
+`python -m pip install -r requirements.txt` and
+`python -m streamlit run app.py`. Stop the local server with Ctrl+C.
 
-The numerical dashboard works without credentials. Live risk assessment
-requires a Purdue GenAI Studio API key. Copy `.env.example` to `.env` and set
-`GENAI_API_KEY` locally; optionally set `GENAI_MODEL`, which defaults to the
-documented preference `gpt-oss:120b`. `.env` is ignored and must never be
-committed. The app checks model availability only when requested and never
-silently substitutes a model.
+The app's financial dashboard and preserved historical AI evidence work
+without an API key. Live AI risk assessment is optional and user-triggered;
+only pressing **Run live AI risk assessment** sends a completion request.
+To enable it, copy `.env.example` to `.env` and set `GENAI_API_KEY` locally.
+Optionally set `GENAI_MODEL`; the default is `gpt-oss:120b`. `.env` is ignored
+by Git. Never place credentials in source code or share them.
 
-## Reused Project 1 and Project 2 sources
+For manual fallback, enter the actual model ID and actual interaction date,
+paste the actual response, and choose **Validate manually supplied output**.
+The same deterministic validator is applied. The app does not create a
+successful assessment in place of real model output. The original December 7
+interaction is shown from its saved record and is clearly labeled historical;
+opening the app or displaying that evidence does not make a new API request.
 
-- Project 1: `dcf.py`, `msft_proforma.py`, and `project1_reconciliation.py`.
-- Project 1 peer-comparison input and median method: `comps.py`.
-- Project 2: `FIN43900_Project2/portfolio_model.py`.
-- Project 2 data: `etf_monthly_prices.csv`, `dgs10_observations.csv`, and their
-  source data cards are copied into `data/` without editing observations.
+## Application walkthrough
 
-The specific functions and adaptations are listed in
-[`docs/reuse-and-repair.md`](docs/reuse-and-repair.md).
+1. **Committee Dashboard** — investment action, separate system verdict,
+   baseline corporate results, portfolio metrics, and historical review notice.
+2. **Corporate Valuation** — FCFF DCF, FCFE pro-forma, comparable result, and
+   methodology differences.
+3. **Portfolio Analysis** — candidate/benchmark weights, classroom return and
+   volatility, reserve, and mandate checks.
+4. **Integrated Scenario Analysis** — isolated historical-price convergence
+   and optional separate hypothetical manual price shock.
+5. **Financial Stress Testing** — baseline/stressed inputs and values, dollar
+   and percentage effects, supported portfolio impacts, and analyst coverage
+   acknowledgements. A calculation does not check the review boxes. Historical
+   acknowledgements do not transfer to later sessions.
+6. **AI Risk Assessment** — saved genuine Purdue interaction, local validation,
+   optional live or manual assessment, and human-review form.
+7. **Validation and Audit** — dates, evidence cutoff, known unknowns, and
+   decision status.
 
-## Project reference values and mandate
+The local financial app reads the saved AI record and validates it using the
+evidence guard. It does not claim that a historical replay is a new live
+interaction.
 
-Project 1 reported references retained for validation are dated 2026-09-01:
-market price $501.02, FCFF value $197.71, FCFE value $116.94, comparable value
-$371.30, and WATCH / DEFER. This is a historical research snapshot, not a
-current December valuation. These are comparison references; the application
-calculates model outputs independently.
+## Project structure
 
-The Project 2 candidate is BIL 10%, IEF 10%, LQD 20%, VT 60%. Its reported
-training-assumption return and volatility are 6.58% and 9.99%. The prior
-recommendation was not to authorize a pilot. The mandate is a seven-year
-horizon, annual rebalancing, and CPI + 4% net of costs over rolling five-year
-periods; benchmark 60% VT / 40% LQD; long-only/no leverage; 3% minimum reserve
-(BIL and IEF); 90% redeemable within five business days; 8% maximum single
-nonexempt-company exposure; and 25% annual turnover maximum without committee
-approval. The calendar-year loss limit remains unresolved.
+- `app.py` — Streamlit application.
+- `corporate.py` — adapted FCFF, FCFE, and comparable valuation methods.
+- `portfolio.py` — adapted ETF portfolio metrics and mandate checks.
+- `integration.py` — sourced MSFT/VT evidence handling, scenarios, and
+  committee decision gate.
+- `scenarios.py` — FCFF growth, FCFE capex, and FCFE operating-margin
+  sensitivities.
+- `ai_risk.py` — optional Purdue GenAI API, evidence-grounded prompt, output
+  guard, and decision-use eligibility logic.
+- `data/` — copied financial series, holdings evidence, source cards, and
+  Microsoft risk excerpts.
+- `outputs/` — preserved AI interaction, calculations, historical analyst
+  review, test output, and machine-readable decision record.
+- `tests/` — automated unit and integration tests.
+- `docs/` — decision memo, validation/AI-use account, experiment record,
+  clean-environment verification, and supporting phase documentation.
+
+## Original code reuse
+
+The capstone locally adapts Project 1's `dcf.py`, `msft_proforma.py`,
+`project1_reconciliation.py`, and `comps.py` methods into `corporate.py`.
+Selected Project 2 methods and mandate checks from
+`FIN43900_Project2/portfolio_model.py` are adapted in `portfolio.py`. Relevant
+Project 2 source data are copied into `data/`. The original Project 1 and
+Project 2 files are not changed by this capstone.
+
+## Validation
+
+Run the full automated suite from the repository root:
+
+```bash
+python -m unittest discover -v
+```
+
+The final in-workspace and clean-copy runs each executed **36 tests: 36 passed,
+0 failed**. `outputs/final-unittest-results.txt` contains the actual
+in-workspace output. The clean-copy AppTest and local HTTP smoke checks passed
+without an API key and with no application exceptions.
+
+## Key documentation and records
+
+- [Decision memo](docs/decision-memo.md)
+- [Validation and AI use](docs/validation-and-ai-use.md)
+- [Launch post draft](docs/launch-post.md)
+- [Clean-environment verification](docs/clean-environment-verification.md)
+- [Phase 5B verification](docs/phase5b-verification.md)
+- [Locked changed-input record](docs/locked-changed-input.md)
+- [Stress-test results](outputs/stress-test-results.json)
+- [Visible-output decision record](outputs/visible_output.json)
+- [Historical analyst review](outputs/analyst-review-2026-12-08.json)
+- [Preserved December 7 AI interaction](outputs/live-ai-interaction-2026-12-07.json)
+- [Source manifest](data/source_manifest.csv)
 
 ## Known limitations
 
-- A Vanguard September 30, 2026 holdings snapshot reports MSFT at 3.3%, reviewed
-  from the official fact sheet on December 7, 2026. Its exact publication date
-  is unknown; availability was observed only on the review date. The holding
-  weight is rounded to one decimal percentage point.
-- The valuation-convergence result is hypothetical and isolated using the
-  historical September 1 price; it is not an expected return, forecast, or
-  probability-weighted estimate. A manual price shock is separate.
-- Total company issuer concentration remains unknown because LQD bond exposure
-  and complete issuer look-through are not included.
-- The FCFF and FCFE models remain methodologically unreconciled.
-- Project 2's return and volatility assumptions are classroom inputs, not
-  independently supported forecasts. CPI, full transaction costs, ETF issuer
-  look-through, liquidity/settlement evidence, starting holdings, and a turnover
-  definition are missing.
-- The DGS10 file contains only sparse observations, not a full point-in-time
-  vintage history/backtest.
-- `data/msft_risk_evidence.json` includes selected, verified FY2026 Microsoft
-  disclosures, not a complete risk-factor corpus. Evidence is dated July 29,
-  2026; source retrieval was checked December 7, 2026.
-- The AI component validates output structure and provenance, not the semantic
-  correctness of a risk interpretation. The student must review every finding.
-- AI-required stress tests are identified but not executed; decision-use
-  eligibility remains blocked. Mandate unknowns also remain blocking.
-- Phase 5A capex and operating-margin scenarios use the FCFE pro-forma only.
-  No FCFE-to-FCFF bridge is implemented, so those scenarios do not flow into
-  the integrated portfolio calculation. The FCFF-growth path does use the
-  existing FCFF DCF and integration method when explicitly called; it has not
-  been executed.
-- The genuine December 7 AI prompt and student-reported review summary are
-  preserved in `outputs/live-ai-interaction-2026-12-07.json`. The raw model
-  response and detailed per-finding review records were not found and were not
-  reconstructed.
-- The cross-component missing/invalid-holdings test is prepared but not run.
-- No student-authored changed-input prediction has been created; the lock
-  template remains blank.
-- The authenticated model list included `gpt-oss:120b` on December 7, 2026;
-  availability may change. No completion was sent during Phase 3 development.
-- The baseline known-answer tests do not independently validate model
-  assumptions or establish suitability. No formal changed-input experiment or
-  AI-off prediction was created.
-- This scaffold has not been approved for investment decisions.
+- Actual CPI + 4% net-cost objective compliance is not established.
+- Calendar-year loss limit and breach procedure remain unresolved.
+- Starting holdings and turnover, five-day liquidity/settlement, and full issuer
+  look-through are missing. Total Microsoft issuer concentration is not verified.
+- FCFF and FCFE are not economically reconciled. FCFE-only sensitivity values
+  are not used in FCFF portfolio integration.
+- Valuation/reference price is dated September 1, 2026; holdings are a
+  September 30, 2026 snapshot whose exact publication date is unknown.
+- ETF return/volatility assumptions are classroom inputs; the dataset is not a
+  point-in-time trading backtest. DGS10 remains quarantined from investment
+  decisions.
+- AI risk excerpts are selected rather than comprehensive. Deterministic
+  validation does not establish semantic correctness. Per-finding historical
+  review entries are unavailable; the aggregate review is student-reported.
+- The clean-environment check is a local isolated-copy test, **not** a final
+  GitHub cold-clone test. The latest deliverables have not yet been uploaded.
 
-See [`docs/phase2-verification.md`](docs/phase2-verification.md) for calculated
-baseline comparisons, model assumptions, test results, and date/provenance
-decisions. See [`docs/ai-component.md`](docs/ai-component.md) for the AI
-protocol, source evidence, validation, and human-review requirements. See
-[`data/source_manifest.csv`](data/source_manifest.csv) for the input and output
-source record.
+No portfolio implementation is authorized. The investment action is **do not
+authorize implementation or a pilot**; the separate system recommendation is
+**DEFER**.

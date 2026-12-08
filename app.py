@@ -2,13 +2,17 @@
 from __future__ import annotations
 
 from datetime import date
+import json
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 from corporate import (
+    CAPEX,
+    OPERATING_EXPENSE_RATIO,
     REFERENCE_RESULTS,
+    YEARLY_GROWTH_RATES,
     base_inputs,
     comparable_valuation,
     reconciliation_summary,
@@ -22,6 +26,7 @@ from ai_risk import (
     configured_model_id,
     decision_use_eligibility,
     load_risk_evidence,
+    validate_ai_output,
     verify_genai_model,
 )
 from integration import (
@@ -37,6 +42,11 @@ from portfolio import (
     mandate_status,
     portfolio_metrics,
     portfolio_verdict,
+)
+from scenarios import (
+    capex_stress_test,
+    fcff_growth_stress_test,
+    operating_margin_stress_test,
 )
 
 
@@ -148,7 +158,7 @@ st.set_page_config(
     layout="wide",
 )
 st.title("Integrated Corporate Valuation and Portfolio Risk Decision System")
-st.caption("FIN 43900 Capstone | Meridian Foundation | Phase 3 AI risk integration")
+st.caption("FIN 43900 Capstone | Meridian Foundation | Evidence cutoff: December 7, 2026")
 
 tabs = st.tabs(
     [
@@ -156,6 +166,7 @@ tabs = st.tabs(
         "Corporate Valuation",
         "Portfolio Analysis",
         "Integrated Scenario Analysis",
+        "Financial Stress Testing",
         "AI Risk Assessment",
         "Validation and Audit",
     ]
@@ -182,9 +193,36 @@ convergence = valuation_convergence_scenario(
     historical_reference_price=REFERENCE_RESULTS["market_price"],
     reference_price_date=date.fromisoformat(REFERENCE_RESULTS["valuation_date"]),
 )
+fcff_growth_stress = fcff_growth_stress_test(
+    -0.02,
+    msft_holding_evidence=holding_evidence,
+    vt_weight=weights[3],
+)
+capex_stress = capex_stress_test([value * 1.10 for value in CAPEX])
+operating_margin_stress = operating_margin_stress_test(
+    OPERATING_EXPENSE_RATIO + 0.02
+)
 benchmark_weights = PORTFOLIOS["Benchmark 40% LQD / 60% VT"]
 benchmark = portfolio_metrics(benchmark_weights)
 ai_evidence = load_risk_evidence()
+saved_interaction = json.loads(
+    (ROOT / "outputs" / "live-ai-interaction-2026-12-07.json").read_text(
+        encoding="utf-8"
+    )
+)
+saved_ai_validation = validate_ai_output(
+    saved_interaction["raw_ai_response"], ai_evidence
+)
+required_stress_test_coverage = set(
+    saved_ai_validation["required_stress_test_coverage"]
+    if saved_ai_validation["valid"]
+    else []
+)
+completed_stress_test_coverage = {
+    coverage
+    for index, coverage in enumerate(sorted(required_stress_test_coverage))
+    if st.session_state.get(f"stress_coverage_{index}", False)
+}
 configured_model = configured_model_id()
 ai_assessment = st.session_state.get("ai_assessment")
 human_review = st.session_state.get("ai_human_review", {})
@@ -202,7 +240,7 @@ human_review_complete = bool(
 ai_eligibility = decision_use_eligibility(
     ai_assessment,
     human_review_complete=human_review_complete,
-    completed_stress_test_coverage=set(),
+    completed_stress_test_coverage=completed_stress_test_coverage,
 )
 committee = committee_decision_gate(
     current_mandate_status,
@@ -225,7 +263,27 @@ with tabs[0]:
         st.code(committee["system_verdict"])
         st.markdown("**System approval status**")
         st.info(committee["system_approval_status"])
-    st.write("AI analysis status:", ai_assessment["analysis_status"] if ai_assessment else "NOT RUN")
+    st.write(
+        "Current-session AI assessment:",
+        ai_assessment["analysis_status"] if ai_assessment else "NOT SUBMITTED",
+    )
+    st.write(
+        "Preserved Dec. 7 live AI review:",
+        f"{saved_interaction['actual_model_id']} — "
+        f"{saved_interaction['human_review']['findings_reviewed']} findings; "
+        f"{saved_interaction['human_review']['accepted_count']} accepted, "
+        f"{saved_interaction['human_review']['corrected_count']} corrected "
+        "(student-reported aggregate)",
+    )
+    st.write(
+        "Historical analyst stress-test review:",
+        "REVIEWED IN SESSION on December 8, 2026 at approximately 1:11 PM EST "
+        "(student-confirmed; applies only to the recorded stress scenarios)",
+    )
+    st.caption(
+        "Historical review evidence does not pre-check analyst acknowledgements "
+        "in a new app session or apply automatically to a new scenario."
+    )
     st.write("AI decision-use eligibility:", ai_eligibility["status"])
     st.caption(
         "Verdict categories: APPROVE (system checks pass; committee authorization "
@@ -243,7 +301,7 @@ with tabs[0]:
             ]
         ).style.format({"Calculated": "${:,.2f}", "Reported reference": "${:,.2f}"}),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
     st.markdown("#### Constrained candidate")
     col1, col2, col3, col4 = st.columns(4)
@@ -295,7 +353,7 @@ with tabs[1]:
             }
         ),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
     st.caption(
         "FCFF: starting FCFF $69,446.2199m; growth 15%, 13%, 11%, 9%, 7%; "
@@ -329,7 +387,7 @@ with tabs[2]:
             {"Candidate allocation": "{:.0%}", "Benchmark allocation": "{:.0%}"}
         ),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
     compare = pd.DataFrame(
         [
@@ -356,7 +414,7 @@ with tabs[2]:
             }
         ),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
     st.write(
         "Mandate reserve: minimum 3% in BIL/IEF. Candidate reserve is "
@@ -368,7 +426,7 @@ with tabs[2]:
     display_checks["Status"] = display_checks["Result"].replace(
         {"NOT TESTABLE": "UNKNOWN", "UNRESOLVED": "UNKNOWN"}
     )
-    st.dataframe(display_checks, hide_index=True, use_container_width=True)
+    st.dataframe(display_checks, hide_index=True, width="stretch")
     st.caption(
         "Candidate does not satisfy all documented evidence gates. "
         + portfolio_verdict(checks)
@@ -432,9 +490,151 @@ with tabs[3]:
         "Provisional committee action:",
         committee["investment_action"],
     )
-    st.write("System status:", committee["system_approval_status"])
+    st.write("System approval recommendation:", committee["system_verdict"])
+    st.write("System approval status:", committee["system_approval_status"])
 
 with tabs[4]:
+    st.subheader("Financial Stress Testing")
+    st.warning(
+        "Illustrative sensitivity assumptions only; these are not forecasts, "
+        "probabilities, or expected returns. The FCFE-only scenarios are not "
+        "fed into the FCFF-based portfolio integration."
+    )
+    st.markdown("#### Baseline assumptions")
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "Model": "FCFF DCF",
+                    "Baseline assumptions": (
+                        f"Growth {', '.join(f'{rate:.0%}' for rate in YEARLY_GROWTH_RATES)}; "
+                        "WACC 10%; terminal growth 3%; historical price $501.02"
+                    ),
+                },
+                {
+                    "Model": "FCFE pro-forma",
+                    "Baseline assumptions": (
+                        f"Capex ${', '.join(f'{value:,.0f}' for value in CAPEX)}m; "
+                        f"operating-expense ratio {OPERATING_EXPENSE_RATIO:.1%}; "
+                        "gross margin 68%; cost of equity 10%; terminal growth 3%"
+                    ),
+                },
+            ]
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+
+    fcff_baseline = fcff_growth_stress["baseline_output_usd_per_share"]
+    fcff_changed = fcff_growth_stress["changed_output_usd_per_share"]
+    capex_baseline = capex_stress["baseline_output_usd_per_share"]
+    capex_changed = capex_stress["changed_output_usd_per_share"]
+    margin_baseline = operating_margin_stress["baseline_output_usd_per_share"]
+    margin_changed = operating_margin_stress["changed_output_usd_per_share"]
+    stress_results = pd.DataFrame(
+        [
+            {
+                "Stress test": "FCFF growth (FCFF DCF)",
+                "Changed assumption": "Each forecast year's growth −2 percentage points",
+                "Baseline valuation": fcff_baseline,
+                "Stressed valuation": fcff_changed,
+                "Dollar impact": fcff_changed - fcff_baseline,
+                "Percent impact": fcff_changed / fcff_baseline - 1,
+                "Portfolio impact": (
+                    f"{fcff_growth_stress['baseline_portfolio_scenario_impact']:.4%} → "
+                    f"{fcff_growth_stress['changed_portfolio_scenario_impact']:.4%}"
+                ),
+                "Decision effect": "No change — do not authorize; system remains DEFER",
+            },
+            {
+                "Stress test": "Capital expenditure (FCFE only)",
+                "Changed assumption": "Each forecast year's capex +10%",
+                "Baseline valuation": capex_baseline,
+                "Stressed valuation": capex_changed,
+                "Dollar impact": capex_changed - capex_baseline,
+                "Percent impact": capex_changed / capex_baseline - 1,
+                "Portfolio impact": "NOT ESTIMATED — no FCFE-to-FCFF bridge",
+                "Decision effect": "No change — do not authorize; system remains DEFER",
+            },
+            {
+                "Stress test": "Operating margin (FCFE pro-forma only)",
+                "Changed assumption": (
+                    f"Operating-expense ratio {OPERATING_EXPENSE_RATIO:.1%} → "
+                    f"{OPERATING_EXPENSE_RATIO + 0.02:.1%} (+2 pp)"
+                ),
+                "Baseline valuation": margin_baseline,
+                "Stressed valuation": margin_changed,
+                "Dollar impact": margin_changed - margin_baseline,
+                "Percent impact": margin_changed / margin_baseline - 1,
+                "Portfolio impact": "NOT ESTIMATED — no FCFE-to-FCFF bridge",
+                "Decision effect": "No change — do not authorize; system remains DEFER",
+            },
+        ]
+    )
+    st.dataframe(
+        stress_results.style.format(
+            {
+                "Baseline valuation": "${:,.4f}",
+                "Stressed valuation": "${:,.4f}",
+                "Dollar impact": "${:,.4f}",
+                "Percent impact": "{:.2%}",
+            }
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        "FCFF growth is integrated with the isolated historical-price convergence "
+        "scenario. The unchanged VT allocation (60%) and reported MSFT-in-VT "
+        "holding (3.3%) imply 1.98% indirect Microsoft equity exposure. The "
+        "valuation-convergence return and portfolio impact are hypothetical, "
+        "not expected return or total portfolio downside."
+    )
+    st.write(
+        "Hypothetical MSFT convergence return: "
+        f"{fcff_baseline / REFERENCE_RESULTS['market_price'] - 1:.4%} → "
+        f"{fcff_changed / REFERENCE_RESULTS['market_price'] - 1:.4%}; "
+        "isolated portfolio scenario impact: "
+        f"{fcff_growth_stress['baseline_portfolio_scenario_impact']:.4%} → "
+        f"{fcff_growth_stress['changed_portfolio_scenario_impact']:.4%}. "
+        "Capex and margin impacts remain standalone FCFE results."
+    )
+    st.markdown("#### Analyst review of completed stress-test coverage")
+    if not saved_ai_validation["valid"]:
+        st.error(
+            "The preserved AI response failed local deterministic validation: "
+            + "; ".join(saved_ai_validation["errors"])
+        )
+    elif not required_stress_test_coverage:
+        st.info("The preserved AI response did not identify stress-test coverage.")
+    else:
+        for index, coverage in enumerate(sorted(required_stress_test_coverage)):
+            st.checkbox(
+                f"I reviewed the results and limitations for {coverage}.",
+                key=f"stress_coverage_{index}",
+            )
+        coverage_complete = (
+            completed_stress_test_coverage == required_stress_test_coverage
+        )
+        st.write(
+            "Analyst coverage status:",
+            "REVIEWED IN THIS SESSION"
+            if coverage_complete
+            else (
+                f"REVIEW PENDING — {len(completed_stress_test_coverage)} of "
+                f"{len(required_stress_test_coverage)} required reviews recorded"
+            ),
+        )
+        st.caption(
+            "Calculations do not check these boxes. Review acknowledgements are "
+            "session-only and do not authorize implementation."
+        )
+    st.markdown("#### Decision effect")
+    st.write("Investment action:", committee["investment_action"])
+    st.write("System approval recommendation:", committee["system_verdict"])
+    st.write("System approval status:", committee["system_approval_status"])
+
+with tabs[5]:
     st.subheader("AI Risk Assessment")
     st.write(
         "The AI identifies disclosure-based risk channels and required analyst "
@@ -442,10 +642,38 @@ with tabs[4]:
         "investment decisions. Valid output still requires student semantic review."
     )
     st.write("Evidence cutoff:", EVIDENCE_CUTOFF.isoformat())
+    st.markdown("#### Preserved December 7, 2026 Purdue GenAI interaction")
+    st.write(
+        "Model:",
+        saved_interaction["actual_model_id"],
+        "| Source:",
+        saved_interaction["interaction_source"],
+        "| Original interaction date:",
+        saved_interaction["actual_interaction_date"],
+    )
+    st.write(
+        "Saved human-review summary (student-reported):",
+        f"{saved_interaction['human_review']['status']} — "
+        f"{saved_interaction['human_review']['findings_reviewed']} findings; "
+        f"{saved_interaction['human_review']['accepted_count']} accepted; "
+        f"{saved_interaction['human_review']['corrected_count']} corrected.",
+    )
+    st.write(
+        "Local deterministic validation of the saved raw response:",
+        saved_ai_validation["disposition"],
+    )
+    st.caption(
+        "The original saved prompt and response are displayed from the retained "
+        "evidence file; this does not send a new API request. Detailed historical "
+        "per-finding review entries were not retained."
+    )
+    with st.expander("Original saved Purdue prompt"):
+        st.code(saved_interaction["exact_prompt"], language="text")
+    with st.expander("Original saved AI response (unchanged)"):
+        st.json(saved_interaction["raw_ai_response"])
     st.warning(
-        "Assessments and student review entries in this app session are held in "
-        "Streamlit session_state and are not automatically written to disk. "
-        "Preserve genuine prompt, response, validation, and review records separately."
+        "New assessments and student review entries in this app session are held "
+        "in Streamlit session_state and are not automatically written to disk."
     )
     st.write("Configured model:", f"`{configured_model}` (no automatic substitution)")
     model_check = st.session_state.get("genai_model_check")
@@ -487,7 +715,7 @@ with tabs[4]:
             ]
         ),
         hide_index=True,
-        use_container_width=True,
+        width="stretch",
     )
     exact_prompt = build_risk_prompt(ai_evidence)
     with st.expander("Exact generated prompt"):
@@ -556,7 +784,7 @@ with tabs[4]:
                 st.dataframe(
                     pd.DataFrame(validation["risks"]),
                     hide_index=True,
-                    use_container_width=True,
+                    width="stretch",
                 )
                 st.write(
                     "Required stress-test coverage:",
@@ -592,8 +820,9 @@ with tabs[4]:
                 if st.session_state.get("ai_review_error"):
                     st.warning(st.session_state["ai_review_error"])
                 st.warning(
-                    "Required stress-test coverage is not executed or marked complete "
-                    "in Phase 3. Decision-use eligibility therefore remains blocked."
+                    "Stress-test coverage requires an explicit analyst review in "
+                    "the Financial Stress Testing tab; calculation alone does not "
+                    "complete review."
                 )
             elif ai_assessment.get("raw_output") is not None:
                 with st.expander("Unvalidated raw output retained for audit"):
@@ -605,9 +834,12 @@ with tabs[4]:
             else:
                 st.write("No validated findings are available.")
     else:
-        st.info("No actual AI assessment has been run or manually supplied.")
+        st.info(
+            "No new live or manually supplied AI assessment has been run in this "
+            "session. The preserved historical interaction is shown above."
+        )
 
-with tabs[5]:
+with tabs[6]:
     st.subheader("Validation and Audit")
     st.write("Evidence cutoff proposed for committee review: December 7, 2026.")
     st.write(
@@ -625,9 +857,21 @@ with tabs[5]:
         "limit; starting holdings/turnover; liquidity/settlement; complete issuer "
         "look-through; FCFF/FCFE reconciliation; and staleness of the historical valuation."
     )
-    st.write("Formal changed-input experiment: NOT RUN. AI-off prediction: NOT CREATED.")
-    st.write("No system or portfolio approval is represented.")
+    st.write(
+        "Recorded changed-input experiment: EXECUTED from the pre-run prediction. "
+        "The underlying scenario function was called directly; no AI-off authorship "
+        "attestation was supplied."
+    )
+    st.write(
+        "Investment action:",
+        committee["investment_action"],
+        "| System approval recommendation:",
+        committee["system_verdict"],
+        "| Status:",
+        committee["system_approval_status"],
+    )
     st.write(
         "See data/source_manifest.csv, data/VT-holdings-data-card.md, and "
-        "docs/phase2-verification.md for provenance and test record."
+        "docs/phase2-verification.md and docs/phase5b-verification.md for "
+        "provenance and test record."
     )
