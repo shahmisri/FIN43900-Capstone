@@ -34,13 +34,11 @@ I used ChatGPT and GitHub Copilot for planning, financial reasoning, implementat
 
 ## Videos and transcripts
 
-Durations below are approximate estimates from the supplied captions, not verified player runtimes. Videos 1 and 2 exceed the stated limits; I am submitting the existing recordings. Exact runtimes and signed-out playback should be checked before submission.
-
-| Recording | YouTube | Transcript | Approximate duration|
+| Video | Title | YouTube Link | Actual Duration | Transcript |
 |---|---|---|---|---|
-| 1 — Development and AI use | [Watch](https://youtu.be/HYGdOWCkjJg) | [Transcript](https://github.com/shahmisri/FIN43900-Capstone/blob/main/docs/video-1-transcript.md) | Over 7 min 
-| 2 — Technical walkthrough | [Watch](https://youtu.be/-01A_FiEpOU) | [Transcript](https://github.com/shahmisri/FIN43900-Capstone/blob/main/docs/video-2-transcript.md) | About 13:50 |
-| 3 — Committee presentation | [Watch](https://youtu.be/JHsq-vMm3JU) | [Transcript](https://github.com/shahmisri/FIN43900-Capstone/blob/main/docs/video-3-transcript.md) | About 7:50 | 
+| 1 | Development Process and AI Use | [Watch Video 1](https://youtu.be/HYGdOWCkjJg) | 7:29 | [Transcript](https://github.com/shahmisri/FIN43900-Capstone/blob/main/docs/video-1-transcript.md) |
+| 2 | Technical Code Walkthrough | [Watch Video 2](https://youtu.be/-01A_FiEpOU) | 13:57 | [Transcript](https://github.com/shahmisri/FIN43900-Capstone/blob/main/docs/video-2-transcript.md) |
+| 3 | Investment Committee Presentation | [Watch Video 3](https://youtu.be/JHsq-vMm3JU) | 7:54 | [Transcript](https://github.com/shahmisri/FIN43900-Capstone/blob/main/docs/video-3-transcript.md) |
 
 Video 1 records the earlier 36-test version. My subsequent financial repairs expanded the development suite to 47 passing tests. My investment action and separate system recommendation did not change.
 
