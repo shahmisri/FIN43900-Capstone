@@ -106,15 +106,18 @@ Video 1 records the earlier 36-test version. My subsequent financial repairs exp
 - The pre-run prediction was AI-assisted and committed before execution. I do not claim an AI-off attestation.
 - Historical inputs are not current quotations. Outstanding financial requirements remain unresolved.
 
-## Final frozen-file checklist
+## Final Frozen-File Checklist
 
-- [x] Pre-run snapshot identified by full commit hash above; original prediction retained.
-- [x] Financial code, data cards, outputs and tests prepared and reported uploaded.
-- [x] Three recordings completed and YouTube URLs supplied.
-- [x] Transcript drafts prepared from actual timestamps.
-- [ ] Upload this manifest and all three corrected transcripts to the stated paths; confirm they render.
-- [ ] Verify the final main-branch files and record the final commit hash after upload.
-- [ ] Confirm the three YouTube links play while signed out and record exact player runtimes.
-- [ ] Confirm final cold-clone test and application launch if not already completed.
-- [ ] Attach the matching final README, decision memo, validation and AI-use document, launch post and submission manifest in Brightspace, along with any additional required attachments.
+- [x] Pre-run snapshot identified by full commit hash.
+- [x] Original prediction and actual experiment results preserved.
+- [x] Final application, financial code, data documentation and outputs uploaded.
+- [x] Decision memo, validation record and launch post uploaded.
+- [x] Final development suite passed all 47 automated tests.
+- [x] Earlier 36-test cold-clone verification completed.
+- [x] All three videos recorded and uploaded to YouTube.
+- [x] Exact video durations recorded.
+- [x] Corrected video transcripts uploaded.
+- [x] Submission manifest includes clickable GitHub and YouTube links.
+- [x] Video timestamp indices included.
+
 
