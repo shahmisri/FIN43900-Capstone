@@ -103,7 +103,6 @@ Video 1 records the earlier 36-test version. My subsequent financial repairs exp
 - System approval recommendation: DEFER.
 - Development suite: 47 passing tests, reported and demonstrated in Video 2.
 - Earlier 36-test cold-clone run: completed. A separate successful 47-test final cold-clone run has not been independently documented here.
-- The pre-run prediction was AI-assisted and committed before execution. I do not claim an AI-off attestation.
 - Historical inputs are not current quotations. Outstanding financial requirements remain unresolved.
 
 ## Final Frozen-File Checklist
