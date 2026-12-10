@@ -1,7 +1,7 @@
 # Phase 5A — Financial Stress-Test Infrastructure
 
-**Status:** Infrastructure and lock template prepared. No changed-input
-scenario, formal experiment, or experiment test was executed.
+**Status:** The infrastructure was prepared in this historical phase, but no
+changed-input scenario or formal experiment was executed in Phase 5A.
 
 ## Model paths
 
@@ -30,26 +30,27 @@ FCFF result remains the input to existing portfolio integration.
 ## Controlled experiment interface
 
 `run_locked_changed_input_experiment()` accepts only a complete lock record
-containing a student-authored AI-off prediction, selected input, original and
-changed values, units, expected direction, expected decision effect, full
-pre-run 40-character GitHub commit hash, and a student-authorship attestation.
+requiring a prediction, selected input, original and changed values, units,
+expected direction, expected decision effect, full pre-run 40-character GitHub
+commit hash, and an explicit student-authorship attestation.
 It returns baseline/changed output, actual direction, portfolio impact/status,
 investment-decision effect, system-approval effect, and a failure-diagnosis
 field. It was not invoked in Phase 5A.
 
-The lock template is
-[`locked-changed-input.md`](locked-changed-input.md). Prediction and result
-fields are blank. A complete lock is necessary but does not authorize an
-experiment or satisfy the separate course approval requirements.
+The locked record is preserved in
+[`locked-changed-input.md`](locked-changed-input.md). Phase 5B later populated
+its prediction and actual-result fields and verified the frozen pre-run commit.
+A complete lock does not by itself authorize implementation or satisfy the
+course's decision requirements.
 
 ## Missing-evidence cross-component test
 
 [`../tests/test_scenarios_cross_component.py`](../tests/test_scenarios_cross_component.py)
-prepares two cases: absent MSFT-in-VT evidence and metadata that cites an
+provides two cases: absent MSFT-in-VT evidence and metadata that cites an
 unrecognized source. Each case checks that the unchanged corporate FCFF
 valuation remains available while integrated portfolio impact becomes UNKNOWN
-and the committee gate returns DEFER / NOT APPROVED. This prepared test was not
-executed. No test result is claimed.
+and the committee gate returns DEFER / NOT APPROVED. Phase 5B executed both
+cases successfully.
 
 ## Committee verdict
 
@@ -82,21 +83,21 @@ and is copied into
 [`../outputs/live-ai-interaction-2026-12-07.json`](../outputs/live-ai-interaction-2026-12-07.json).
 The prior on-disk generic review file remained blank; app code showed live
 assessment and review details stored only in Streamlit `session_state`, with no
-disk persistence. The student-reported model/date, validation status,
-eight-review aggregate, and R1 correction are preserved as reported. The
+disk persistence. I preserved the model/date, validation status,
+eight-review aggregate, and R1 correction as recorded. The
 actual raw response is preserved in the JSON record and
 [`ai-raw-output.txt`](ai-raw-output.txt). The contemporaneous complete
 validator report and per-finding review entries were not found and were not
 reconstructed. The provided correction is
-identified as drafted with ChatGPT assistance and recorded by the student, not
-as an AI-off student response.
+identified as drafted with ChatGPT assistance and recorded as my own review,
+not as an independently authored AI-off response.
 
 ### Phase 5B evidence update
 
 Subsequent inspection of the retained interaction JSON found its saved
 `raw_ai_response` field. Phase 5B displayed that original saved response
 without regenerating it and locally revalidated it against the retained
-evidence. The aggregate human-review summary remains student-reported, and
+evidence. I preserved the aggregate human-review summary, and
 detailed per-finding review entries remain unavailable.
 
 ## Verification scope

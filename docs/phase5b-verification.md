@@ -2,8 +2,8 @@
 
 **Execution date:** December 8, 2026  
 **Evidence cutoff:** December 7, 2026  
-**Status:** Calculations, automated tests, and the historical student
-analyst-review acknowledgements are complete. The system does not authorize
+**Status:** Calculations, automated tests, and the historical analyst
+analyst review acknowledgements are complete. The system does not authorize
 implementation; a new session or new scenario requires fresh review.
 
 ## 1. Frozen pre-run snapshot and local integrity
@@ -33,7 +33,8 @@ The experiment was executed at **December 8, 2026, 11:55:38 AM EST** by calling
 `scenarios.fcff_growth_stress_test(-0.02, msft_holding_evidence=...)` directly.
 The verified holdings record was passed unchanged. The locked
 `run_locked_changed_input_experiment()` was not called because it requires a
-student-authorship/AI-off attestation. No AI-off authorship is certified here.
+explicit AI-off/student-authorship attestation. I do not certify an AI-off
+authorship claim.
 The committed prediction was left verbatim.
 
 FCFF growth was the only changed financial assumption. Portfolio weights, the
@@ -124,7 +125,7 @@ The app reads the retained record at
 and displays its saved prompt and response without sending a new API request.
 The record identifies a live Purdue GenAI API assessment using
 `gpt-oss:120b` on December 7, 2026. Its aggregate human-review status is
-student-reported: **eight findings, seven accepted, one corrected**. The
+preserved from my historical review record: **eight findings, seven accepted, one corrected**. The
 correction concerned the distinction between capital expenditures and
 operating expenses. No original response or wording was regenerated.
 
@@ -189,7 +190,7 @@ Material limitations remain:
 - Staleness of the September 1, 2026 historical valuation/reference price.
 - Sparse DGS10 observations; DGS10 remains quarantined from investment
   decisions.
-- AI review evidence is aggregate and student-reported; per-finding review
+- AI review evidence is aggregate and preserved from my historical account; per-finding review
   entries are not available.
 - Stress-test coverage still requires analyst review and does not authorize
   implementation.

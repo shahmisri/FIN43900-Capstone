@@ -6,8 +6,8 @@ ChatGPT and GitHub Copilot supported code adaptation, implementation, testing,
 documentation, and validation. The historical prompt and raw output are
 preserved; this system does not delegate the investment decision to AI.
 
-**The analysis and decision belong to me as the student; this is educational
-work and not investment advice.**
+**I performed this analysis and made this recommendation as an undergraduate finance student;
+this is educational work and not investment advice.**
 
 ## 1. Source records and as-of boundaries
 
@@ -59,7 +59,7 @@ references at stated rounding tolerances:
 | Reserve allocation | 20.0% | 20% | PASS |
 | Allocation total | 100.0% | 100% | PASS |
 
-Candidate weights are BIL 10%, IEF 10%, LQD 20%, VT 60%. The expected return
+Candidate weights are BIL 10%, IEF 10%, LQD 20%, VT 60%. I corrected the historical sample calculation to annual rebalancing at the first available month-end observation of each calendar year. On the full course-supplied sample, the previous monthly-rebalanced candidate result was 6.637459% return, 11.170487% volatility, and -21.233015% drawdown; the corrected annual-rebalanced result is 6.690106%, 11.111523%, and -21.062096%. The benchmark changed from 6.259082%, 12.333546%, and -23.763318% to 6.333542%, 12.348508%, and -23.800905%. The expected return
 and volatility are classroom-assumption calculations, not supported forecasts
 and not proof that CPI + 4% net of costs is met. The reserve classification is
 not liquidity/settlement evidence.
@@ -80,16 +80,16 @@ It records a live Purdue GenAI API interaction using **gpt-oss:120b** on
 verbatim in the `exact_prompt` and `raw_ai_response` fields of that file; this
 document links to the retained evidence rather than regenerating or
 transcribing a substitute. Its original record marks details as partial:
-aggregate review facts are student-reported, and per-finding review entries
+aggregate review facts are preserved from the original account, and per-finding review entries
 are unavailable.
 
 The record reports **eight findings**, **seven accepted**, and **one
 corrected**. The corrected finding was R1 and concerned distinguishing
 capital expenditures from operating expenses. The correction summary is
-retained; no unavailable exact student wording, source entry, or per-finding
-mapping is invented. The student confirmed semantic review; the prior record
-states that entries were drafted with ChatGPT assistance and recorded by the
-student, not independently written AI-off.
+retained; no unavailable exact historical wording, source entry, or per-finding
+mapping is invented. I completed the semantic review recorded in the historical account; the prior record
+states that the review entries were drafted with ChatGPT assistance and
+recorded as my own review, not independently written AI-off.
 
 The existing AI output guard validates schema, evidence IDs, exact quotations,
 dates, controlled categories/drivers, numerical assumptions, decision
@@ -116,17 +116,18 @@ the repository.
 - **ChatGPT:** assisted repository audit, code adaptation and implementation,
   source-grounded prompts and validation logic, testing, and documentation.
   The Phase 5B experiment was explicitly run via the underlying scenario
-  function; this work does not claim an AI-off student-authorship attestation.
+  function; I do not claim an explicit AI-off or student-authorship attestation.
 - **GitHub Copilot:** assisted software engineering, implementation,
   diagnostics, test execution, and documentation through the Copilot SDK in
   VS Code.
-- **Student:** owns financial interpretation, analyst review, recommendations,
-  and committee decision. AI did not create portfolio authorization.
+- **My role:** As an undergraduate finance student, I own financial interpretation,
+  analyst review, recommendations, and the committee decision. AI did not create
+  portfolio authorization.
 
 ## 5. Historical analyst stress-test review
 
-The student confirmed that on **December 8, 2026, at approximately 1:11 PM EST**
-all three Streamlit analyst review acknowledgements were completed:
+On **December 8, 2026, at approximately 1:11 PM EST**, I completed all three
+Streamlit analyst review acknowledgements:
 
 1. FCFF growth stress-test review.
 2. Capital-expenditure stress-test review.
@@ -134,8 +135,8 @@ all three Streamlit analyst review acknowledgements were completed:
 
 The app displayed “REVIEWED IN THIS SESSION” and the investment action
 “Do not authorize implementation or a pilot,” system recommendation “DEFER,”
-and “NOT APPROVED — material mandate requirements remain unknown.” The student
-reports exporting a PDF; no PDF file was supplied to or retained in this
+and “NOT APPROVED — material mandate requirements remain unknown.” I reported
+that I exported a PDF; no PDF file was supplied to or retained in this
 repository. [`outputs/analyst-review-2026-12-08.json`](../outputs/analyst-review-2026-12-08.json)
 records the confirmation and its limits. The original checkboxes were
 session-only. A later session or different scenario is not automatically
@@ -157,7 +158,7 @@ wording was not rewritten after results were observed.
   financial-code and data Git blob IDs matched the frozen commit tree.
 - Method: directly executed `scenarios.fcff_growth_stress_test(-0.02, ...)`
   with verified holdings. The stricter locked runner was not used because it
-  requires an AI-off/student-authorship attestation; none is claimed.
+  requires an explicit AI-off/student-authorship attestation; I make no such claim.
 
 | Metric | Baseline | Changed | Difference |
 |---|---:|---:|---:|
@@ -201,11 +202,11 @@ The final in-workspace suite used:
 
 ```text
 /usr/local/bin/python3 -m unittest discover -v
-Ran 36 tests in 0.005s
+Ran 47 tests in 0.015s
 OK
 ```
 
-Result: **36 passed, 0 failed**. The saved result is
+Result: **47 passed, 0 failed**. The saved result is
 [`outputs/final-unittest-results.txt`](../outputs/final-unittest-results.txt).
 Streamlit AppTest also passed with zero application exceptions; it rendered
 seven tabs, including Financial Stress Testing, without an API key. The
@@ -215,10 +216,9 @@ ScriptRunContext warning, not an app error. A local server smoke test returned
 `ok` from `/_stcore/health` and HTTP 200 for the app page.
 
 A separate local isolated-copy test used CPython 3.14.4 and dependencies
-installed from `requirements.txt`. Subsequently, the student confirmed a
-successful cold clone of the public
+installed from `requirements.txt`. Subsequently, I confirmed a successful cold clone of the public
 [FIN43900-Capstone GitHub repository](https://github.com/shahmisri/FIN43900-Capstone)
-on December 8, 2026. Per the student, the clone required correcting the
+on December 8, 2026. I confirmed that the clone required correcting the
 working directory after cloning inside the existing project folder; an
 interrupted first dependency install left pandas and Streamlit unavailable.
 After navigating to the correct clone, creating a fresh virtual environment,
@@ -237,9 +237,8 @@ The selected workspace interpreter initially lacked `python-dotenv`; its
 declared dependency was installed through the project requirements before the
 Phase 5B full-suite run. The VS Code test runner initially failed to discover
 the new test file, so the complete suite was run with standard-library
-`unittest discover -v`. In the student's later GitHub cold-clone procedure,
-the first dependency installation was interrupted and left pandas and
-Streamlit unavailable; the student reports resolving this with a fresh
+`unittest discover -v`. In my later GitHub cold-clone procedure, the first dependency installation was
+interrupted and left pandas and Streamlit unavailable; I resolved this with a fresh
 virtual environment and completed installation from `requirements.txt`.
 Exact terminal logs were not supplied. The separate earlier AppTest
 three-second timeout and successful longer-timeout retry are documented in

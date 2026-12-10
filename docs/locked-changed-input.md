@@ -73,8 +73,9 @@ against the frozen commit and matched. No change was made to the prediction.
 
 Execution method: called `fcff_growth_stress_test(-0.02, ...)` directly from
 `scenarios.py` with the verified holdings evidence. The stricter
-`run_locked_changed_input_experiment()` was not called because it requires a
-student-authorship/AI-off attestation. No such attestation is made here.
+`run_locked_changed_input_experiment()` was not called because it requires an
+explicit AI-off/student-authorship attestation. I did not make that
+attestation.
 
 ## 5. Actual Results
 

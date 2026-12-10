@@ -6,14 +6,14 @@ ChatGPT and GitHub Copilot supported code adaptation, implementation, testing,
 documentation, and validation. The historical prompt and raw output are
 preserved; this system does not delegate the investment decision to AI.
 
-**The analysis and decision belong to me as the student; this is educational
-work and not investment advice.**
+**I performed this analysis and made the recommendation as an undergraduate finance student;
+this is educational work and not investment advice.**
 
 ## Project purpose
 
 This capstone connects a Microsoft corporate valuation with Meridian
 Foundation's ETF portfolio analysis. It is an educational decision-support
-prototype for a student analyst and investment committee—not a trading system,
+prototype for an undergraduate finance analyst and investment committee—not a trading system,
 forecast engine, or approved investment product. Corporate value, portfolio
 allocation, evidence quality, analyst review, and mandate checks are shown
 separately so an unknown input cannot silently become an approval.
@@ -25,9 +25,9 @@ separately so an unknown input cannot silently become an approval.
 - **System approval status:** NOT APPROVED — material mandate requirements
   remain unknown.
 - Analyst review of the three recorded stress scenarios was
-  confirmed complete by the student on December 8, 2026, at approximately
-  1:11 PM EST. It is a historical review of those scenarios; new sessions and
-  new scenarios require fresh analyst review.
+  completed on December 8, 2026, at approximately 1:11 PM EST. This is a
+  historical review of those scenarios; new sessions and new scenarios require
+  fresh analyst review.
 
 ## Verified results
 
@@ -49,6 +49,8 @@ The candidate return and volatility are classroom-assumption calculations;
 they do not establish the actual CPI + 4% net-of-costs mandate. The convergence
 scenario uses the September 1 reference price and is not an expected return,
 price forecast, or estimate of total portfolio downside.
+
+I corrected the historical portfolio methodology to annual rebalancing. On the full course-supplied sample, candidate gross historical arithmetic return changed from 6.637459% under monthly rebalancing to 6.690106% under annual rebalancing; volatility changed from 11.170487% to 11.111523%, and maximum drawdown changed from -21.233015% to -21.062096%. Benchmark results changed from 6.259082% return and 12.333546% volatility to 6.333542% and 12.348508%; maximum drawdown changed from -23.763318% to -23.800905%. These are historical sample estimates, not forecasts.
 
 Phase 5B's illustrative sensitivities resulted in:
 
@@ -155,8 +157,7 @@ Run the full automated suite from the repository root:
 python -m unittest discover -v
 ```
 
-The final in-workspace and isolated-copy runs each executed **36 tests: 36
-passed, 0 failed**. In addition, the student confirmed a successful cold clone
+The final in-workspace suite executes **47 tests: 47 passed, 0 failed**. The earlier isolated-copy suite ran 36 tests and passed. I confirmed a successful cold clone
 of the public GitHub repository on December 8, 2026: after correcting the
 working directory and completing a fresh `requirements.txt` installation,
 all 36 tests passed and Streamlit launched without an API key. The initial
@@ -164,7 +165,7 @@ dependency installation was interrupted, leaving pandas and Streamlit
 unavailable; this was resolved by completing installation in a fresh virtual
 environment. Exact terminal logs, clone commit, package versions, and time of
 day were not supplied. `outputs/final-unittest-results.txt` contains the
-actual in-workspace output; the cold-clone outcome is student-confirmed.
+actual in-workspace output; I confirmed the cold-clone outcome.
 
 ## Key documentation and records
 
@@ -172,6 +173,8 @@ actual in-workspace output; the cold-clone outcome is student-confirmed.
 - [Validation and AI use](docs/validation-and-ai-use.md)
 - [Launch post draft](docs/launch-post.md)
 - [Clean-environment verification](docs/clean-environment-verification.md)
+- [Final financial repair](docs/final-financial-repair.md)
+- [Portfolio sensitivity results](outputs/portfolio-sensitivity-results.json)
 - [Phase 5B verification](docs/phase5b-verification.md)
 - [Locked changed-input record](docs/locked-changed-input.md)
 - [Stress-test results](outputs/stress-test-results.json)
@@ -195,8 +198,8 @@ actual in-workspace output; the cold-clone outcome is student-confirmed.
   decisions.
 - AI risk excerpts are selected rather than comprehensive. Deterministic
   validation does not establish semantic correctness. Per-finding historical
-  review entries are unavailable; the aggregate review is student-reported.
-- A GitHub cold clone was student-confirmed on December 8, 2026. This does not
+  review entries are unavailable; I preserved the recorded aggregate review.
+- I confirmed a GitHub cold clone on December 8, 2026. This does not
   establish that later local documentation edits were part of the cloned
   snapshot; see [clean-environment verification](docs/clean-environment-verification.md).
 

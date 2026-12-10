@@ -6,11 +6,11 @@ ChatGPT and GitHub Copilot supported code adaptation, implementation, testing,
 documentation, and validation. The historical prompt and raw output are
 preserved; this system does not delegate the investment decision to AI.
 
-**The analysis and decision belong to me as the student; this is educational
-work and not investment advice.**
+**I performed this analysis and made this recommendation as an undergraduate finance student;
+this is educational work and not investment advice.**
 
 **To:** Meridian Foundation Investment Committee  
-**From:** Student Analyst  
+**From:** Undergraduate Finance Student Analyst  
 **Evidence cutoff:** December 7, 2026  
 **Valuation/reference date:** September 1, 2026
 
@@ -38,7 +38,12 @@ The Project 2 constrained candidate is BIL 10%, IEF 10%, LQD 20%, VT 60%.
 From the classroom inputs, its modeled arithmetic return is **6.58%**, modeled
 volatility **9.99327%**, and BIL/IEF reserve **20%**. These are not supported
 forward forecasts and do not establish CPI + 4% net-of-cost compliance. The
-reserve classification also does not prove five-day liquidity.
+reserve classification also does not prove five-day liquidity. I corrected the
+historical portfolio calculation to annual rebalancing. On the full
+course-supplied sample, the candidate annual-rebalanced gross result is
+**6.690106%** arithmetic return, **11.111523%** volatility, and **-21.062096%**
+maximum drawdown; the benchmark is **6.333542%**, **12.348508%**, and
+**-23.800905%**.
 
 ## Integration and corporate valuation
 
@@ -79,7 +84,7 @@ uncertainty, cloud growth and demand, competition, and operating-margin
 pressure. The saved record reports eight findings: seven accepted and one
 corrected. The correction concerned the distinction between capital
 expenditures and operating expenses. The raw response and prompt are retained;
-the aggregate human-review summary is student-reported, and detailed
+I preserved the aggregate human-review summary, and detailed
 per-finding review entries are unavailable. AI output supports review; it does
 not set assumptions or make the recommendation.
 
@@ -141,7 +146,7 @@ repository, the official Vanguard VT fact sheet record, and selected Microsoft
 FY2026 disclosures. See the [source manifest](../data/source_manifest.csv),
 [Phase 2 baseline verification](phase2-verification.md),
 [Phase 5B verification](phase5b-verification.md),
-[stress-test outputs](../outputs/stress-test-results.json), and the [preserved
+[stress-test outputs](../outputs/stress-test-results.json), [portfolio sensitivity results](../outputs/portfolio-sensitivity-results.json), [final financial repair record](final-financial-repair.md), and the [preserved
 Purdue interaction](../outputs/live-ai-interaction-2026-12-07.json). The frozen
 pre-run prediction commit is
 [a0aa9ef47bff9949bf0ccd74b978930c69166e81](https://github.com/shahmisri/FIN43900-Capstone/commit/a0aa9ef47bff9949bf0ccd74b978930c69166e81).

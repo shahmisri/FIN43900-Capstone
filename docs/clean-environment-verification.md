@@ -4,24 +4,24 @@
 
 **Verification date:** December 8, 2026  
 **Repository:** [shahmisri/FIN43900-Capstone](https://github.com/shahmisri/FIN43900-Capstone)  
-**Evidence basis:** Student-confirmed results. Exact terminal logs, command
+**Evidence basis:** My confirmed results. Exact terminal logs, command
 transcripts, clone path, commit hash, and time of day were not provided and
 are not reconstructed here.
 
-The student confirmed that the public GitHub repository was cloned
-successfully, a fresh Python virtual environment was created, dependencies
-were installed from `requirements.txt`, all **36 automated tests passed**,
-and the Streamlit application launched successfully **without an API key**.
+I confirmed that I cloned the public GitHub repository successfully, created
+a fresh Python virtual environment, installed dependencies from
+`requirements.txt`, passed all **36 automated tests**, and launched the
+Streamlit application successfully **without an API key**.
 The preserved historical AI evidence was available without requiring a live
 Purdue API request.
 
 ### Initial failures and resolution
 
 1. The repository was initially cloned inside the existing project folder,
-   which led to an incorrect working-directory path. The student navigated to
+   which led to an incorrect working-directory path. I navigated to
    the correct cloned repository directory.
 2. The initial dependency installation was interrupted, leaving `pandas` and
-   `streamlit` unavailable. The student created a fresh virtual environment,
+   `streamlit` unavailable. I created a fresh virtual environment,
    completed dependency installation from `requirements.txt`, reran all 36
    tests successfully, and launched Streamlit.
 
@@ -31,7 +31,7 @@ The exact clock time of the verification is also not recorded.
 
 ## Earlier isolated-copy verification
 
-Before the student-confirmed public-repository clone, a separate local
+Before I confirmed the public-repository clone, a separate local
 isolated-copy check was performed. It used CPython 3.14.4 and a fresh virtual
 environment with dependencies installed from `requirements.txt`. That test
 passed 36 tests; no-key AppTest rendered all seven tabs with the new-session
@@ -44,8 +44,8 @@ harness timeout, not an application failure.
 
 ## Scope and limitations
 
-The GitHub cold-clone outcome above is student-confirmed; this document does
-not claim access to or preservation of the student's terminal logs. It does
+I confirmed the GitHub cold-clone outcome above; this document does not claim
+access to or preservation of my terminal logs. It does
 not establish that every local file subsequently changed in this workspace
 was part of the repository at the time of the clone. The live Purdue API was
 not tested as part of the no-key launch. The application remains educational

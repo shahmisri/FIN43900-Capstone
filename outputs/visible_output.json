@@ -66,7 +66,31 @@
     "volatility_from_classroom_assumptions": 0.09993272737196758,
     "reserve_allocation_BIL_plus_IEF": 0.2,
     "candidate_msft_weight_within_vt": 0.033,
-    "indirect_msft_equity_exposure": 0.0198
+    "indirect_msft_equity_exposure": 0.0198,
+    "historical_rebalancing": {
+      "convention": "First available month-end observation of each calendar year, before that month's return",
+      "candidate_full_sample_old_monthly_rebalanced": {
+        "annualized_arithmetic_return": 0.06637459462951313,
+        "annualized_volatility": 0.11170486677013149,
+        "maximum_drawdown": -0.21233015481552997
+      },
+      "candidate_full_sample_annual_rebalanced": {
+        "annualized_arithmetic_return": 0.06690105913324268,
+        "annualized_volatility": 0.11111523189574538,
+        "maximum_drawdown": -0.21062096078891257
+      },
+      "benchmark_full_sample_old_monthly_rebalanced": {
+        "annualized_arithmetic_return": 0.062590824452,
+        "annualized_volatility": 0.123335456133,
+        "maximum_drawdown": -0.23763317773
+      },
+      "benchmark_full_sample_annual_rebalanced": {
+        "annualized_arithmetic_return": 0.063335417335,
+        "annualized_volatility": 0.123485083952,
+        "maximum_drawdown": -0.238009045176
+      }
+    },
+    "portfolio_sensitivity_results_file": "outputs/portfolio-sensitivity-results.json"
   },
   "integrated_msft_valuation_convergence_scenario": {
     "baseline_msft_convergence_return": -0.6053852041008823,
@@ -111,7 +135,7 @@
       "capital-expenditure stress-test review",
       "operating-margin stress-test review"
     ],
-    "analyst_review_status": "REVIEWED IN SESSION — historical student review confirmed on 2026-12-08 at approximately 13:11 EST",
+    "analyst_review_status": "REVIEWED IN SESSION — historical analyst review completed on 2026-12-08 at approximately 13:11 EST",
     "historical_review_record": "outputs/analyst-review-2026-12-08.json",
     "review_scope": "Recorded stress scenarios only; not automatically carried into future app sessions or new scenarios",
     "review_acknowledgements_persisted": false,
@@ -123,7 +147,7 @@
     "model": "gpt-oss:120b",
     "interaction_date": "2026-12-07",
     "finding_count": 8,
-    "human_review_status": "COMPLETE — student-reported aggregate",
+    "human_review_status": "COMPLETE — historical aggregate review",
     "accepted_findings": 7,
     "corrected_findings": 1,
     "local_phase5b_deterministic_validation": "VALIDATED — 8 findings; no new API request made",
@@ -156,8 +180,8 @@
   "system_approval_status": "NOT APPROVED — material mandate requirements remain unknown",
   "automated_validation": {
     "command": "/usr/local/bin/python3 -m unittest discover -v",
-    "tests_run": 36,
-    "passed": 36,
+    "tests_run": 47,
+    "passed": 47,
     "failed": 0,
     "status": "PASS",
     "actual_output_file": "outputs/final-unittest-results.txt",
@@ -184,7 +208,7 @@
     "Complete issuer look-through, including LQD bond exposure.",
     "FCFF/FCFE reconciliation.",
     "Historical valuation staleness and the September 1, 2026 reference price.",
-    "Aggregate student-reported AI review is retained, but detailed per-finding review entries are unavailable.",
+    "The historical aggregate AI review is retained, but detailed per-finding review entries are unavailable.",
     "No portfolio implementation is authorized."
   ]
 }

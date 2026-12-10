@@ -1,0 +1,173 @@
+{
+  "verification_date": "2026-12-09",
+  "rebalancing_methodology": {
+    "convention": "Calendar-year annual rebalancing at the first available month-end observation of each calendar year, before that month's return.",
+    "weight_behavior": "Target weights are restored at each annual rebalance date; individual weights drift with asset returns between dates.",
+    "turnover_convention": "One-way turnover at a rebalance is half of the sum of absolute target-minus-drift weight changes; annual turnover is the mean of executed rebalance turnovers.",
+    "cost_convention": "Illustrative only: cost basis points per dollar traded. 25 basis points means 0.25% of turnover, and 50 basis points means 0.50% of turnover.",
+    "historical_results": "Gross historical return and volatility exclude transaction costs. Net results subtract only the supplied illustrative cost sensitivity.",
+    "drawdown_convention": "Starting wealth is 1.00; first-period losses are therefore included in peak-to-trough maximum drawdown."
+  },
+  "historical_rebalancing_comparison": {
+    "candidate_full_sample": {
+      "monthly_rebalanced_old": {
+        "annualized_arithmetic_return": 0.06637459462951313,
+        "annualized_volatility": 0.11170486677013149,
+        "maximum_drawdown": -0.21233015481552997
+      },
+      "annual_rebalanced_corrected": {
+        "annualized_arithmetic_return": 0.06690105913324268,
+        "annualized_volatility": 0.11111523189574538,
+        "maximum_drawdown": -0.21062096078891257,
+        "gross_wealth": 1.3475746611327992,
+        "annual_turnover": 0.023849405843
+      }
+    },
+    "benchmark_full_sample": {
+      "monthly_rebalanced_old": {
+        "annualized_arithmetic_return": 0.062590824452,
+        "annualized_volatility": 0.123335456133,
+        "maximum_drawdown": -0.23763317773
+      },
+      "annual_rebalanced_corrected": {
+        "annualized_arithmetic_return": 0.063335417335,
+        "annualized_volatility": 0.123485083952,
+        "maximum_drawdown": -0.238009045176,
+        "gross_wealth": 1.315030040837,
+        "annual_turnover": 0.018610465561
+      }
+    },
+    "candidate_36_months": {
+      "monthly_rebalanced_old": {
+        "annualized_arithmetic_return": 0.13860408592,
+        "annualized_volatility": 0.086330192912,
+        "maximum_drawdown": -0.043496001759
+      },
+      "annual_rebalanced_corrected": {
+        "annualized_arithmetic_return": 0.139837758899,
+        "annualized_volatility": 0.086537827985,
+        "maximum_drawdown": -0.043871952507,
+        "gross_wealth": 1.50139699716,
+        "annual_turnover": 0.024893576629
+      }
+    },
+    "benchmark_36_months": {
+      "monthly_rebalanced_old": {
+        "annualized_arithmetic_return": 0.140854222304,
+        "annualized_volatility": 0.094539383967,
+        "maximum_drawdown": -0.045609264061
+      },
+      "annual_rebalanced_corrected": {
+        "annualized_arithmetic_return": 0.14238785964,
+        "annualized_volatility": 0.094608166632,
+        "maximum_drawdown": -0.045905109596,
+        "gross_wealth": 1.509676928403,
+        "annual_turnover": 0.022176833507
+      }
+    }
+  },
+  "estimation_window_sensitivity": {
+    "full_sample_observations": 59,
+    "recent_36_month_observations": 36,
+    "candidate_full": {
+      "arithmetic_return": 0.06690105913324268,
+      "volatility": 0.11111523189574538,
+      "maximum_drawdown": -0.21062096078891257
+    },
+    "candidate_36_months": {
+      "arithmetic_return": 0.139837758899,
+      "volatility": 0.086537827985,
+      "maximum_drawdown": -0.043871952507
+    },
+    "benchmark_full": {
+      "arithmetic_return": 0.063335417335,
+      "volatility": 0.123485083952,
+      "maximum_drawdown": -0.238009045176
+    },
+    "benchmark_36_months": {
+      "arithmetic_return": 0.14238785964,
+      "volatility": 0.094608166632,
+      "maximum_drawdown": -0.045905109596
+    }
+  },
+  "expected_return_sensitivity": {
+    "method": "VT training assumed expected annual return reduced by 1 percentage point; all weights, other asset returns, volatility, and covariance inputs unchanged.",
+    "candidate_baseline": {
+      "expected_return": 0.0658,
+      "volatility": 0.09993272737196758,
+      "reserve_share": 0.20
+    },
+    "candidate_vt_return_minus_1pp": {
+      "expected_return": 0.0598,
+      "volatility": 0.09993272737196758,
+      "reserve_share": 0.20
+    }
+  },
+  "transaction_cost_sensitivity": {
+    "portfolio": "Constrained candidate",
+    "mean_annual_turnover": 0.023849405843,
+    "0_basis_points": {
+      "net_annualized_arithmetic_return": 0.066901059133,
+      "net_annualized_volatility": 0.111115231896,
+      "net_maximum_drawdown": -0.210620960789,
+      "ending_net_wealth": 1.347574661133
+    },
+    "25_basis_points": {
+      "net_annualized_arithmetic_return": 0.066839180836,
+      "net_annualized_volatility": 0.111106529955,
+      "net_maximum_drawdown": -0.210625817954,
+      "ending_net_wealth": 1.34717297057
+    },
+    "50_basis_points": {
+      "net_annualized_arithmetic_return": 0.066777302539,
+      "net_annualized_volatility": 0.111097866788,
+      "net_maximum_drawdown": -0.21063067512,
+      "ending_net_wealth": 1.346771370249
+    }
+  },
+  "reserve_constraint_sensitivity": {
+    "candidate_reserve": 0.20,
+    "benchmark_reserve": 0.00,
+    "candidate_against_actual_3pct": "PASS",
+    "candidate_against_20pct": "PASS",
+    "candidate_against_25pct": "FAIL",
+    "benchmark_against_actual_3pct": "FAIL",
+    "benchmark_against_20pct": "FAIL",
+    "benchmark_against_25pct": "FAIL"
+  },
+  "turnover_fixture_results": {
+    "missing_evidence": "UNKNOWN",
+    "20_percent_sufficient_fixture": "PASS",
+    "30_percent_sufficient_fixture": "FAIL"
+  },
+  "issuer_concentration_fixture_results": {
+    "missing_evidence": "UNKNOWN",
+    "7_percent_sufficient_fixture": "PASS",
+    "9_percent_sufficient_fixture": "FAIL"
+  },
+  "liquidity_fixture_results": {
+    "missing_evidence": "UNKNOWN",
+    "95_percent_sufficient_fixture": "PASS",
+    "85_percent_sufficient_fixture": "FAIL"
+  },
+  "mandate_evidence_status": {
+    "cpi_plus_4": "UNKNOWN with actual evidence unavailable",
+    "calendar_year_loss_limit": "UNKNOWN with actual threshold unavailable",
+    "liquidity_and_settlement": "UNKNOWN",
+    "issuer_look_through": "UNKNOWN",
+    "starting_holdings_and_turnover": "UNKNOWN"
+  },
+  "limitations": [
+    "Historical observations are a course-supplied ETF price series; the raw retrieval request and adjusted-price methodology are not fully preserved.",
+    "The 36-month results are sample sensitivity results, not forecasts.",
+    "Transaction costs are explicit hypothetical sensitivities, not verified fund costs.",
+    "No actual CPI, cost, loss-threshold, settlement, turnover, or complete issuer-look-through evidence was invented.",
+    "DGS10 remains quarantined from investment decisions.",
+    "The historical and sensitivity results do not authorize implementation or a pilot."
+  ],
+  "final_recommendation": {
+    "investment_action": "Do not authorize implementation or a pilot",
+    "system_approval_recommendation": "DEFER",
+    "system_approval_status": "NOT APPROVED — material mandate requirements remain unknown"
+  }
+}

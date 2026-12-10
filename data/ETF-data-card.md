@@ -7,4 +7,6 @@
 
 The figures are retained as supplied by the existing Lab 15 exercise. The raw retrieval request, field-level adjustment methodology, and independent source verification were not included with that file. Treat this as course-provided historical input, not validated point-in-time market data. Historical annualized arithmetic returns, volatilities, and correlations are descriptive estimates, not forecasts or expected returns.
 
+The corrected portfolio calculation rebalances annually at the first available month-end observation of each calendar year. Asset weights drift between those dates. The old fixed-weight monthly-rebalanced calculation is retained only for comparison. The corrected gross results exclude transaction costs, while net-cost sensitivities are explicitly labeled.
+
 The Lab 15 report states 60 monthly adjusted closing prices from October 2021 through September 2026 and a download date of October 22, 2026. Project calculations use the CSV as supplied. Verify source and adjustment settings before using these observations in a graded final analysis.

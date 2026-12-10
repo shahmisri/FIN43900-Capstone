@@ -16,6 +16,17 @@ test_prompt_contains_cutoff_and_controlled_vocabularies (tests.test_ai_risk.Outp
 test_unauthorized_numerical_assumption_is_rejected (tests.test_ai_risk.OutputValidationTests.test_unauthorized_numerical_assumption_is_rejected) ... ok
 test_unsupported_financial_driver_is_rejected (tests.test_ai_risk.OutputValidationTests.test_unsupported_financial_driver_is_rejected) ... ok
 test_valid_structured_output_fixture (tests.test_ai_risk.OutputValidationTests.test_valid_structured_output_fixture) ... ok
+test_annual_rebalancing_uses_calendar_year_dates (tests.test_final_financial_repairs.AnnualRebalancingTests.test_annual_rebalancing_uses_calendar_year_dates) ... ok
+test_constant_assets_annual_rebalance_matches_monthly_rebalance (tests.test_final_financial_repairs.AnnualRebalancingTests.test_constant_assets_annual_rebalance_matches_monthly_rebalance) ... ok
+test_first_month_drawdown_preserves_starting_wealth (tests.test_final_financial_repairs.AnnualRebalancingTests.test_first_month_drawdown_preserves_starting_wealth) ... ok
+test_calendar_loss_fail_fixture (tests.test_final_financial_repairs.DynamicMandateTests.test_calendar_loss_fail_fixture) ... ok
+test_calendar_loss_pass_fixture (tests.test_final_financial_repairs.DynamicMandateTests.test_calendar_loss_pass_fixture) ... ok
+test_calendar_loss_unknown_without_threshold_or_data (tests.test_final_financial_repairs.DynamicMandateTests.test_calendar_loss_unknown_without_threshold_or_data) ... ok
+test_cpi_objective_fail_fixture (tests.test_final_financial_repairs.DynamicMandateTests.test_cpi_objective_fail_fixture) ... ok
+test_cpi_objective_pass_fixture (tests.test_final_financial_repairs.DynamicMandateTests.test_cpi_objective_pass_fixture) ... ok
+test_cpi_objective_unknown_without_cost_or_full_window (tests.test_final_financial_repairs.DynamicMandateTests.test_cpi_objective_unknown_without_cost_or_full_window) ... ok
+test_mandate_checks_respond_to_verified_synthetic_evidence (tests.test_final_financial_repairs.DynamicMandateTests.test_mandate_checks_respond_to_verified_synthetic_evidence) ... ok
+test_missing_actual_mandate_evidence_remains_unknown (tests.test_final_financial_repairs.DynamicMandateTests.test_missing_actual_mandate_evidence_remains_unknown) ... ok
 test_missing_weight_keeps_exposure_unknown (tests.test_integration.IntegrationEvidenceTests.test_missing_weight_keeps_exposure_unknown) ... ok
 test_benchmark_model_values_are_available_for_comparison (tests.test_phase2_verification.BaselineKnownAnswerTests.test_benchmark_model_values_are_available_for_comparison) ... ok
 test_candidate_return_volatility_and_reserve_match_reported_rounding (tests.test_phase2_verification.BaselineKnownAnswerTests.test_candidate_return_volatility_and_reserve_match_reported_rounding) ... ok
@@ -36,6 +47,6 @@ test_invalid_source_msft_holdings_preserves_valuation_but_blocks_integration (te
 test_missing_msft_holdings_preserves_valuation_but_blocks_integration (tests.test_scenarios_cross_component.CorporatePortfolioEvidenceFailureTests.test_missing_msft_holdings_preserves_valuation_but_blocks_integration) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 0.005s
+Ran 47 tests in 0.015s
 
 OK

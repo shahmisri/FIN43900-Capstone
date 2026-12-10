@@ -4,8 +4,8 @@ ChatGPT and GitHub Copilot supported code adaptation, implementation, testing,
 documentation, and validation. The historical prompt and raw output are
 preserved; this system does not delegate the investment decision to AI.
 
-**The analysis and decision belong to me as the student; this is educational
-work and not investment advice.**
+**I performed this analysis and made this recommendation as an undergraduate finance student;
+this is educational work and not investment advice.**
 
 ## Building an evidence-gated financial analysis system
 
@@ -29,6 +29,13 @@ Microsoft equity exposure. The holdings percentage is rounded, and it is not
 total Microsoft issuer concentration: possible Microsoft bonds held through
 LQD and full issuer look-through were not available.
 
+I also corrected the historical portfolio method to annual rather than monthly
+rebalancing. On the full available course-supplied sample, my corrected candidate
+result is 6.690106% arithmetic return, 11.111523% volatility, and -21.062096%
+maximum drawdown. The benchmark result is 6.333542%, 12.348508%, and -23.800905%
+respectively. I kept these historical estimates separate from the 6.58% and
+6.80% classroom expected-return assumptions.
+
 The baseline FCFF DCF result is $197.71 per share, while the FCFE pro-forma
 result is $116.94 and the two-peer median P/E result is $371.30. FCFF and FCFE use different cash-flow definitions and
 forecast mechanics, and are not reconciled here. The September 1, 2026
@@ -45,8 +52,8 @@ interpreted only as a sensitivity.
 Generative AI contributed meaningful analytical work by identifying
 disclosure-based risk channels from the supplied Microsoft evidence. The
 preserved Purdue interaction used `gpt-oss:120b` on December 7, 2026, and the
-saved record contains the original prompt and raw output. The student's
-reported review was eight findings: seven accepted and one corrected. The
+saved record contains the original prompt and raw output. I preserved the
+recorded review of eight findings: seven accepted and one corrected. The
 correction concerned the distinction between capital expenditures and
 operating expenses. The raw output is preserved rather than regenerated.
 

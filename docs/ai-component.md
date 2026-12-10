@@ -6,16 +6,16 @@ The component is load-bearing for decision-use eligibility: it identifies
 source-grounded qualitative risk channels and derives which analyst stress-test
 reviews are required. Python owns calculations, source/date checks, controlled
 vocabularies, and the mandate gate. A valid response is not a correct
-interpretation; the student must semantically review each claim. No AI output
+interpretation; I must semantically review each claim. No AI output
 can override a failed or unknown portfolio mandate check. A genuine December 7,
 2026 Purdue interaction is preserved in
 `outputs/live-ai-interaction-2026-12-07.json`; displaying it does not replay a
-live interaction. The aggregate historical review is student-reported, and
+live interaction. I preserved the aggregate historical review, and
 detailed per-finding review entries are unavailable.
 
 The component does not set financial assumptions, probabilities, stock prices,
-portfolio weights, or investment recommendations. The student owns the
-analysis and decisions. This is educational work, not investment advice.
+portfolio weights, or investment recommendations. I own the analysis and
+decisions. This is educational work, not investment advice.
 
 ## Files and functions
 
@@ -85,8 +85,8 @@ Accepted driver categories map deterministically to required scenario coverage:
 FCFF growth, operating margin, capital expenditure, and discount-rate
 sensitivity. Phase 5B executed illustrative FCFF-growth, capex, and margin
 sensitivities; capex and margin outputs remain FCFE-only because no justified
-FCFE-to-FCFF bridge exists. Historical student review of those three scenarios
-was confirmed on December 8, 2026, but acknowledgements are session-only and
+FCFE-to-FCFF bridge exists. I completed the historical review of those three
+scenarios on December 8, 2026, but acknowledgements are session-only and
 must not be carried into new analyses. Decision-use eligibility for a new app
 session remains blocked until applicable coverage is reviewed again; mandate
 unknowns remain independently blocking.
@@ -95,7 +95,7 @@ unknowns remain independently blocking.
 
 For each finding, the app requests the claim challenged, the source used to
 assess it, and an accepted/corrected/rejected disposition. Review is recorded
-only when all fields are filled for every finding. A student must decide
+only when all fields are filled for every finding. I must decide
 whether the quote supports the explanation and financial channel; deterministic
 validation cannot make that semantic judgment. The application does not
 provide an AI-generated final recommendation.
@@ -122,5 +122,6 @@ actual Purdue model interactions and are not displayed as assessment results.
 - Portfolio mandate requirements remain unknown or unresolved, including CPI
   plus 4% net-of-cost compliance, the loss limit, liquidity/settlement, starting
   holdings/turnover, and complete issuer look-through.
-- A clean-environment test in an isolated local copy is documented in
-  `docs/clean-environment-verification.md`; it is not a GitHub cold-clone test.
+- The clean-environment and public-GitHub cold-clone verification is documented
+  in `docs/clean-environment-verification.md`. Later local edits are not
+  represented as having been present in the cloned snapshot.

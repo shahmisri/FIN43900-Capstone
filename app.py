@@ -42,6 +42,9 @@ from portfolio import (
     mandate_status,
     portfolio_metrics,
     portfolio_verdict,
+    historical_metrics,
+    historical_portfolio_metrics,
+    load_price_data,
 )
 from scenarios import (
     capex_stress_test,
@@ -204,6 +207,16 @@ operating_margin_stress = operating_margin_stress_test(
 )
 benchmark_weights = PORTFOLIOS["Benchmark 40% LQD / 60% VT"]
 benchmark = portfolio_metrics(benchmark_weights)
+price_history = load_price_data(ROOT / "data" / "etf_monthly_prices.csv")
+history_full = historical_metrics(price_history)
+history_36 = historical_metrics(price_history, window_months=36)
+annual_candidate_full = historical_portfolio_metrics(weights, history_full)
+annual_benchmark_full = historical_portfolio_metrics(benchmark_weights, history_full)
+annual_candidate_36 = historical_portfolio_metrics(weights, history_36)
+annual_benchmark_36 = historical_portfolio_metrics(benchmark_weights, history_36)
+portfolio_sensitivity = json.loads(
+    (ROOT / "outputs" / "portfolio-sensitivity-results.json").read_text(encoding="utf-8")
+)
 ai_evidence = load_risk_evidence()
 saved_interaction = json.loads(
     (ROOT / "outputs" / "live-ai-interaction-2026-12-07.json").read_text(
@@ -273,12 +286,12 @@ with tabs[0]:
         f"{saved_interaction['human_review']['findings_reviewed']} findings; "
         f"{saved_interaction['human_review']['accepted_count']} accepted, "
         f"{saved_interaction['human_review']['corrected_count']} corrected "
-        "(student-reported aggregate)",
+        "(historical aggregate review)",
     )
     st.write(
         "Historical analyst stress-test review:",
         "REVIEWED IN SESSION on December 8, 2026 at approximately 1:11 PM EST "
-        "(student-confirmed; applies only to the recorded stress scenarios)",
+        "(historical record; applies only to the recorded stress scenarios)",
     )
     st.caption(
         "Historical review evidence does not pre-check analyst acknowledgements "
@@ -416,6 +429,84 @@ with tabs[2]:
         hide_index=True,
         width="stretch",
     )
+    st.markdown("#### Corrected historical results — annual rebalancing")
+    historical_compare = pd.DataFrame(
+        [
+            {
+                "Portfolio": "Constrained candidate — full sample",
+                "Arithmetic return": annual_candidate_full["annualized_arithmetic_return"],
+                "Volatility": annual_candidate_full["annualized_volatility"],
+                "Maximum drawdown": annual_candidate_full["max_drawdown"],
+            },
+            {
+                "Portfolio": "Benchmark — full sample",
+                "Arithmetic return": annual_benchmark_full["annualized_arithmetic_return"],
+                "Volatility": annual_benchmark_full["annualized_volatility"],
+                "Maximum drawdown": annual_benchmark_full["max_drawdown"],
+            },
+            {
+                "Portfolio": "Constrained candidate — 36 months",
+                "Arithmetic return": annual_candidate_36["annualized_arithmetic_return"],
+                "Volatility": annual_candidate_36["annualized_volatility"],
+                "Maximum drawdown": annual_candidate_36["max_drawdown"],
+            },
+            {
+                "Portfolio": "Benchmark — 36 months",
+                "Arithmetic return": annual_benchmark_36["annualized_arithmetic_return"],
+                "Volatility": annual_benchmark_36["annualized_volatility"],
+                "Maximum drawdown": annual_benchmark_36["max_drawdown"],
+            },
+        ]
+    )
+    st.dataframe(
+        historical_compare.style.format(
+            {"Arithmetic return": "{:.2%}", "Volatility": "{:.2%}", "Maximum drawdown": "{:.2%}"}
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        "Annual rebalancing occurs at the first available month-end observation "
+        "of each calendar year. Results are gross of transaction costs; the 3.3% "
+        "holdings observation is not inferred into these historical calculations."
+    )
+
+    st.markdown("#### Executed portfolio sensitivity summary")
+    sensitivity = portfolio_sensitivity
+    sensitivity_table = pd.DataFrame(
+        [
+            {
+                "Sensitivity": "VT expected return minus 1 percentage point",
+                "Result": f"{sensitivity['expected_return_sensitivity']['candidate_vt_return_minus_1pp']['expected_return']:.2%}",
+                "Volatility": f"{sensitivity['expected_return_sensitivity']['candidate_vt_return_minus_1pp']['volatility']:.2%}",
+                "Interpretation": "Illustrative classroom-assumption change; volatility unchanged",
+            },
+            {
+                "Sensitivity": "Transaction cost — 0 basis points",
+                "Result": f"{sensitivity['transaction_cost_sensitivity']['0_basis_points']['net_annualized_arithmetic_return']:.2%}",
+                "Volatility": f"{sensitivity['transaction_cost_sensitivity']['0_basis_points']['net_annualized_volatility']:.2%}",
+                "Interpretation": "Gross equals net at zero cost",
+            },
+            {
+                "Sensitivity": "Transaction cost — 25 basis points",
+                "Result": f"{sensitivity['transaction_cost_sensitivity']['25_basis_points']['net_annualized_arithmetic_return']:.2%}",
+                "Volatility": f"{sensitivity['transaction_cost_sensitivity']['25_basis_points']['net_annualized_volatility']:.2%}",
+                "Interpretation": "Hypothetical cost; not a verified fund cost",
+            },
+            {
+                "Sensitivity": "Transaction cost — 50 basis points",
+                "Result": f"{sensitivity['transaction_cost_sensitivity']['50_basis_points']['net_annualized_arithmetic_return']:.2%}",
+                "Volatility": f"{sensitivity['transaction_cost_sensitivity']['50_basis_points']['net_annualized_volatility']:.2%}",
+                "Interpretation": "Hypothetical cost; not a verified fund cost",
+            },
+        ]
+    )
+    st.dataframe(sensitivity_table, hide_index=True, width="stretch")
+    st.write(
+        "Reserve sensitivity: candidate 20% passes the 3% and 20% thresholds, "
+        "but fails an illustrative 25% threshold; the benchmark reserve remains 0%."
+    )
+
     st.write(
         "Mandate reserve: minimum 3% in BIL/IEF. Candidate reserve is "
         f"{portfolio['reserve_share']:.0%}. The actual objective remains "
@@ -639,7 +730,7 @@ with tabs[5]:
     st.write(
         "The AI identifies disclosure-based risk channels and required analyst "
         "stress-test coverage. It does not calculate financial outcomes or make "
-        "investment decisions. Valid output still requires student semantic review."
+        "investment decisions. Valid output still requires analyst semantic review."
     )
     st.write("Evidence cutoff:", EVIDENCE_CUTOFF.isoformat())
     st.markdown("#### Preserved December 7, 2026 Purdue GenAI interaction")
@@ -652,7 +743,7 @@ with tabs[5]:
         saved_interaction["actual_interaction_date"],
     )
     st.write(
-        "Saved human-review summary (student-reported):",
+        "Saved historical human-review summary:",
         f"{saved_interaction['human_review']['status']} — "
         f"{saved_interaction['human_review']['findings_reviewed']} findings; "
         f"{saved_interaction['human_review']['accepted_count']} accepted; "
@@ -672,7 +763,7 @@ with tabs[5]:
     with st.expander("Original saved AI response (unchanged)"):
         st.json(saved_interaction["raw_ai_response"])
     st.warning(
-        "New assessments and student review entries in this app session are held "
+        "New assessments and analyst-review entries in this app session are held "
         "in Streamlit session_state and are not automatically written to disk."
     )
     st.write("Configured model:", f"`{configured_model}` (no automatic substitution)")
@@ -794,14 +885,14 @@ with tabs[5]:
                 st.write("Decision-use eligibility:", ai_eligibility["status"])
                 with st.expander("Raw AI output retained for audit"):
                     st.code(ai_assessment.get("raw_output") or "", language="json")
-                st.markdown("##### Student semantic review record")
+                st.markdown("##### Analyst semantic review record")
                 with st.form("ai_human_review_form"):
                     for risk in validation["risks"]:
                         risk_id = risk["risk_id"]
                         st.markdown(f"**{risk_id}: {risk['risk_category']}**")
                         st.write("AI explanation:", risk["explanation"])
                         st.text_area(
-                            "Claim challenged by student",
+                            "Claim challenged by the analyst",
                             key=f"review_claim_{risk_id}",
                         )
                         st.text_input(

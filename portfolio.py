@@ -111,6 +111,119 @@ def portfolio_metrics(
     }
 
 
+def evaluate_cpi_plus_four_objective(
+    inflation_annual_returns: Any,
+    portfolio_annual_returns: Any,
+    annual_cost_rate: float | None = None,
+) -> dict[str, Any]:
+    """Evaluate all aligned rolling five-year CPI + 4% periods.
+
+    Portfolio and inflation values must be annual observations with matching
+    calendar-year or otherwise aligned labels. Costs, when supplied, are an
+    annual decimal rate applied as ``(1 + portfolio_return) * (1 - cost) - 1``.
+    """
+    if annual_cost_rate is None:
+        return {"Result": "UNKNOWN", "Basis": "Net-cost evidence is unavailable.", "rolling_periods": []}
+    if not np.isfinite(annual_cost_rate) or annual_cost_rate < 0:
+        return {"Result": "UNKNOWN", "Basis": "Annual cost rate is missing or invalid.", "rolling_periods": []}
+    else:
+        cost = float(annual_cost_rate)
+
+    inflation = pd.Series(inflation_annual_returns, dtype=float)
+    portfolio = pd.Series(portfolio_annual_returns, dtype=float)
+    if isinstance(inflation_annual_returns, pd.Series) and isinstance(portfolio_annual_returns, pd.Series):
+        common_index = portfolio.index.intersection(inflation.index)
+        if len(common_index) == 0:
+            return {"Result": "UNKNOWN", "Basis": "Inflation and portfolio return evidence have no aligned period labels.", "rolling_periods": []}
+        portfolio = portfolio.loc[common_index].sort_index()
+        inflation = inflation.loc[common_index].sort_index()
+    if len(inflation) == 0 or len(portfolio) == 0:
+        return {"Result": "UNKNOWN", "Basis": "Inflation or portfolio return evidence is missing.", "rolling_periods": []}
+    if len(inflation) != len(portfolio):
+        return {"Result": "UNKNOWN", "Basis": "Inflation and portfolio return evidence are not aligned by period.", "rolling_periods": []}
+    if len(portfolio) < 5:
+        return {"Result": "UNKNOWN", "Basis": "At least five aligned annual observations are required.", "rolling_periods": []}
+    if not np.isfinite(inflation.to_numpy()).all() or not np.isfinite(portfolio.to_numpy()).all():
+        return {"Result": "UNKNOWN", "Basis": "Inflation or portfolio return evidence contains nonfinite values.", "rolling_periods": []}
+
+    periods: list[dict[str, float | str]] = []
+    for start in range(len(portfolio) - 4):
+        stop = start + 5
+        inflation_window = inflation.iloc[start:stop]
+        portfolio_window = portfolio.iloc[start:stop]
+        inflation_growth = float(np.prod(1.0 + inflation_window.to_numpy()) ** 0.2 - 1.0)
+        net_annual_portfolio = ((1.0 + portfolio_window.to_numpy()) * (1.0 - cost) - 1.0)
+        portfolio_growth = float(np.prod(1.0 + net_annual_portfolio) ** 0.2 - 1.0)
+        target = inflation_growth + 0.04
+        periods.append({
+            "period": f"{start + 1}-{stop}",
+            "net_portfolio_return": portfolio_growth,
+            "cpi_plus_4_target": target,
+        })
+
+    passed = all(float(period["net_portfolio_return"]) >= float(period["cpi_plus_4_target"]) - 1e-12 for period in periods)
+    return {
+        "Result": "PASS" if passed else "FAIL",
+        "Basis": "PASS only if every available aligned rolling five-year period meets CPI + 4% after supplied annual costs.",
+        "rolling_periods": periods,
+    }
+
+
+def evaluate_cpi_plus_four(
+    inflation_annual_returns: Any,
+    portfolio_annual_returns: Any,
+    annual_cost_rate: float | None = None,
+) -> dict[str, Any]:
+    """Backward-compatible short name for the CPI + 4% objective check."""
+    return evaluate_cpi_plus_four_objective(
+        inflation_annual_returns, portfolio_annual_returns, annual_cost_rate
+    )
+
+
+def evaluate_calendar_year_loss_limit(
+    calendar_year_portfolio_returns: Any,
+    calendar_year_loss_threshold: float | None,
+) -> dict[str, Any]:
+    """Evaluate calendar-year performance against a verified negative threshold.
+
+    A Series indexed by year or month-end dates is supported. Monthly values are
+    compounded within each calendar year. A threshold of -0.08 means the year
+    fails when its compounded return is below -8%.
+    """
+    if calendar_year_loss_threshold is None:
+        return {"Result": "UNKNOWN", "Basis": "The foundation's verified calendar-year loss threshold is unavailable.", "calendar_years": []}
+    if isinstance(calendar_year_loss_threshold, bool) or not np.isfinite(calendar_year_loss_threshold):
+        return {"Result": "UNKNOWN", "Basis": "The calendar-year loss threshold is invalid.", "calendar_years": []}
+    if isinstance(calendar_year_portfolio_returns, pd.Series):
+        returns = calendar_year_portfolio_returns.dropna().astype(float)
+        if returns.empty:
+            return {"Result": "UNKNOWN", "Basis": "Calendar-year portfolio return evidence is missing.", "calendar_years": []}
+        if isinstance(returns.index, pd.DatetimeIndex):
+            annual = ((1.0 + returns).groupby(returns.index.year).prod() - 1.0)
+        else:
+            annual = returns
+    else:
+        values = pd.Series(calendar_year_portfolio_returns, dtype=float)
+        if values.empty:
+            return {"Result": "UNKNOWN", "Basis": "Calendar-year portfolio return evidence is missing.", "calendar_years": []}
+        if not np.isfinite(values.to_numpy()).all():
+            return {"Result": "UNKNOWN", "Basis": "Calendar-year portfolio return evidence is nonfinite.", "calendar_years": []}
+        annual = values
+
+    if not np.isfinite(annual.to_numpy()).all():
+        return {"Result": "UNKNOWN", "Basis": "Calendar-year portfolio return evidence is nonfinite.", "calendar_years": []}
+    threshold = float(calendar_year_loss_threshold)
+    if threshold > 0:
+        return {"Result": "UNKNOWN", "Basis": "The calendar-year loss threshold must be a non-positive decimal return.", "calendar_years": []}
+    periods = [{"year": str(year), "return": float(value)} for year, value in annual.items()]
+    breached = any(float(value) < threshold - 1e-12 for value in annual.to_numpy())
+    return {
+        "Result": "FAIL" if breached else "PASS",
+        "Basis": f"Breaches are years with compounded portfolio return below the verified threshold {threshold:.2%}.",
+        "calendar_years": periods,
+    }
+
+
 def mandate_checks(
     weights: Any,
     *,
@@ -118,14 +231,45 @@ def mandate_checks(
     redeemable_share: float | None = None,
     largest_company_share: float | None = None,
     annual_turnover: float | None = None,
+    reserve_minimum: float | None = None,
+    cpi_portfolio_annual_returns: Any = None,
+    inflation_annual_rates: Any = None,
+    annual_cost_rate: float | None = None,
+    calendar_year_portfolio_returns: Any = None,
+    calendar_year_loss_threshold: float | None = None,
+    cpi_returns: Any = None,
+    inflation_rates: Any = None,
 ) -> list[dict[str, str]]:
-    """Keep unknown evidence unknown while checking the source mandate rules."""
+    """Return evidence-dependent mandate checks while preserving unknown evidence."""
     w = np.asarray(weights, dtype=float)
     if w.shape != (len(ASSETS),) or not np.isfinite(w).all():
         raise ValueError(f"Weights must contain {len(ASSETS)} finite values.")
     if not np.isfinite(expected_return):
         raise ValueError("Expected return must be finite.")
     reserve_share = float(w[0] + w[1])
+    reserve_required = RESERVE_MINIMUM if reserve_minimum is None else float(reserve_minimum)
+    if reserve_required < 0 or reserve_required > 1 or not np.isfinite(reserve_required):
+        raise ValueError("Reserve minimum must be between 0 and 100%.")
+
+    inflation_evidence = (
+        inflation_annual_rates if inflation_annual_rates is not None else inflation_rates
+    )
+    cpi_portfolio_evidence = (
+        cpi_portfolio_annual_returns if cpi_portfolio_annual_returns is not None else cpi_returns
+    )
+    if inflation_evidence is None or cpi_portfolio_evidence is None:
+        cpi_check = {
+            "Result": "UNKNOWN",
+            "Basis": "Aligned five-year CPI, portfolio return, and cost evidence is unavailable.",
+        }
+    else:
+        cpi_check = evaluate_cpi_plus_four_objective(
+            inflation_evidence, cpi_portfolio_evidence, annual_cost_rate
+        )
+
+    loss_check = evaluate_calendar_year_loss_limit(
+        calendar_year_portfolio_returns, calendar_year_loss_threshold
+    )
     return [
         {
             "Requirement": "Weights sum to 100%",
@@ -143,14 +287,14 @@ def mandate_checks(
             "Basis": "Lab 14 assumptions only; not CPI + 4%",
         },
         {
-            "Requirement": "Reserve-eligible assets >= 3%",
-            "Result": "PASS" if reserve_share >= RESERVE_MINIMUM - 1e-12 else "FAIL",
+            "Requirement": f"Reserve-eligible assets >= {reserve_required:.0%}",
+            "Result": "PASS" if reserve_share >= reserve_required - 1e-12 else "FAIL",
             "Basis": f"{reserve_share:.1%}; BIL and IEF classified from Lab 13",
         },
         {
             "Requirement": "Redeemable within five business days >= 90%",
             "Result": (
-                "NOT TESTABLE"
+                "UNKNOWN"
                 if redeemable_share is None
                 else "PASS" if redeemable_share >= LIQUIDITY_MINIMUM else "FAIL"
             ),
@@ -163,7 +307,7 @@ def mandate_checks(
         {
             "Requirement": "Single nonexempt company exposure <= 8%",
             "Result": (
-                "NOT TESTABLE"
+                "UNKNOWN"
                 if largest_company_share is None
                 else "PASS" if largest_company_share <= ISSUER_LIMIT else "FAIL"
             ),
@@ -176,7 +320,7 @@ def mandate_checks(
         {
             "Requirement": "Annual turnover <= 25% without approval",
             "Result": (
-                "NOT TESTABLE"
+                "UNKNOWN"
                 if annual_turnover is None
                 else "PASS" if annual_turnover <= TURNOVER_LIMIT else "FAIL"
             ),
@@ -188,13 +332,13 @@ def mandate_checks(
         },
         {
             "Requirement": "Actual CPI + 4% objective, net of costs",
-            "Result": "NOT TESTABLE",
-            "Basis": "CPI series, five-year forward estimates, and full cost data not supplied",
+            "Result": cpi_check["Result"],
+            "Basis": cpi_check["Basis"],
         },
         {
             "Requirement": "Calendar-year loss limit",
-            "Result": "UNRESOLVED",
-            "Basis": "Lab 13 says loss measure and breach procedure need CIO clarification",
+            "Result": loss_check["Result"],
+            "Basis": loss_check["Basis"],
         },
     ]
 
@@ -203,7 +347,7 @@ def portfolio_verdict(checks: list[dict[str, str]]) -> str:
     outcomes = {check["Result"] for check in checks}
     if "FAIL" in outcomes:
         return "FAILS at least one checkable mandate rule"
-    if outcomes.intersection({"NOT TESTABLE", "UNRESOLVED"}):
+    if outcomes.intersection({"UNKNOWN", "NOT TESTABLE", "UNRESOLVED"}):
         return "NOT CLEARED — material mandate checks remain unverified"
     return "PASSES all supplied mandate checks"
 
@@ -213,7 +357,7 @@ def mandate_status(checks: list[dict[str, str]]) -> str:
     outcomes = {check["Result"] for check in checks}
     if "FAIL" in outcomes:
         return "FAIL"
-    if outcomes.intersection({"NOT TESTABLE", "UNRESOLVED"}):
+    if outcomes.intersection({"UNKNOWN", "NOT TESTABLE", "UNRESOLVED"}):
         return "UNKNOWN"
     return "PASS"
 
@@ -246,16 +390,22 @@ def historical_metrics(
 
 
 def max_drawdown(monthly_returns: pd.Series) -> float:
-    """Calculate historical peak-to-trough drawdown from a return series."""
+    """Calculate peak-to-trough drawdown with starting wealth preserved at 1.00."""
     if monthly_returns.empty or not np.isfinite(monthly_returns.to_numpy()).all():
         raise ValueError("A finite, non-empty return series is required.")
-    wealth = (1.0 + monthly_returns).cumprod()
+    running = 1.0
+    wealth_values = [running]
+    for period_return in monthly_returns.to_numpy(dtype=float):
+        running *= 1.0 + period_return
+        wealth_values.append(running)
+    wealth = pd.Series(wealth_values, dtype=float)
     return float((wealth / wealth.cummax() - 1.0).min())
 
 
-def historical_portfolio_metrics(
+def monthly_rebalanced_portfolio_metrics(
     weights: Any, history: dict[str, Any]
 ) -> dict[str, float]:
+    """Historical comparison: fixed weights applied every monthly return."""
     w = _validated_weights(weights)
     returns = history["monthly_returns"].loc[:, ASSETS]
     portfolio_returns = returns @ w
@@ -263,6 +413,89 @@ def historical_portfolio_metrics(
         "annualized_arithmetic_return": float(portfolio_returns.mean() * 12),
         "annualized_volatility": float(portfolio_returns.std(ddof=1) * np.sqrt(12)),
         "max_drawdown": max_drawdown(portfolio_returns),
+    }
+
+
+def historical_portfolio_metrics(
+    weights: Any,
+    history: dict[str, Any],
+    *,
+    rebalance: str = "annual",
+    cost_basis_points: float = 0.0,
+) -> dict[str, Any]:
+    """Calculate gross or illustrative net historical results.
+
+    The annual convention rebalances on the first available month-end observation
+    of each calendar year, before that month's portfolio return. Asset weights
+    drift between those dates. Transaction cost is measured as ``turnover / 2``
+    times cost basis points per dollar traded, and is applied only at rebalance
+    dates. Cost basis points are a hypothetical sensitivity input, not a verified
+    fund expense.
+    """
+    if rebalance != "annual":
+        if rebalance == "monthly":
+            return monthly_rebalanced_portfolio_metrics(weights, history)
+        raise ValueError("rebalance must be 'annual' or 'monthly'")
+    if cost_basis_points < 0 or not np.isfinite(cost_basis_points):
+        raise ValueError("Cost basis points must be finite and non-negative.")
+
+    target = _validated_weights(weights)
+    returns = history["monthly_returns"].loc[:, ASSETS].astype(float)
+    if returns.empty:
+        raise ValueError("At least one monthly return observation is required.")
+
+    current = target.copy()
+    gross_wealth = 1.0
+    net_wealth = 1.0
+    gross_portfolio_returns: list[float] = []
+    net_portfolio_returns: list[float] = []
+    rebalance_dates: list[pd.Timestamp] = []
+    turnover_values: list[float] = []
+    last_year: int | None = None
+
+    for period, period_asset_returns in returns.iterrows():
+        period_start_net_wealth = net_wealth
+        period_year = pd.Timestamp(period).year
+        if last_year is None or period_year != last_year:
+            if last_year is not None:
+                turnover = float(np.abs(target - current).sum() * 0.5)
+                turnover_values.append(turnover)
+                net_wealth *= 1.0 - turnover * (cost_basis_points / 10_000.0)
+            current = target.copy()
+            rebalance_dates.append(pd.Timestamp(period))
+        last_year = period_year
+
+        period_asset_returns_array = period_asset_returns.to_numpy(dtype=float)
+        gross_period_return = float(current @ period_asset_returns_array)
+        gross_wealth *= 1.0 + gross_period_return
+        gross_portfolio_returns.append(gross_period_return)
+
+        net_wealth *= 1.0 + gross_period_return
+        net_period_return = net_wealth / period_start_net_wealth - 1.0
+        net_portfolio_returns.append(net_period_return)
+
+        next_asset_wealth = current * (1.0 + period_asset_returns_array)
+        total_asset_wealth = float(next_asset_wealth.sum())
+        current = next_asset_wealth / total_asset_wealth
+
+    gross_return_series = pd.Series(gross_portfolio_returns, index=returns.index, dtype=float)
+    net_return_series = pd.Series(net_portfolio_returns, index=returns.index, dtype=float)
+    return {
+        "annualized_arithmetic_return": float(gross_return_series.mean() * 12),
+        "annualized_volatility": float(gross_return_series.std(ddof=1) * np.sqrt(12)),
+        "max_drawdown": max_drawdown(gross_return_series),
+        "gross_wealth": gross_wealth,
+        "net_annualized_arithmetic_return": float(net_return_series.mean() * 12),
+        "net_annualized_volatility": float(net_return_series.std(ddof=1) * np.sqrt(12)),
+        "net_max_drawdown": max_drawdown(net_return_series),
+        "ending_net_wealth": net_wealth,
+        "rebalance_dates": [timestamp.strftime("%Y-%m-%d") for timestamp in rebalance_dates],
+        "annual_turnover": (
+            float(np.mean(turnover_values)) if turnover_values else 0.0
+        ),
+        "cost_basis_points": float(cost_basis_points),
+        "portfolio_monthly_returns": gross_return_series,
+        "net_portfolio_monthly_returns": net_return_series,
     }
 
 

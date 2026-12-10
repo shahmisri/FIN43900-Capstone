@@ -116,7 +116,15 @@ The 3.3% observation was not replaced with a newer value. See
 [`data/VT-holdings-data-card.md`](../data/VT-holdings-data-card.md) and
 [`data/vt_holdings.json`](../data/vt_holdings.json).
 
-## 4. Date discipline and DGS10 treatment
+## 4. Rebalancing repair and historical comparison
+
+I corrected the historical portfolio implementation after the Project 2 review. The repaired calculation rebalances at the first available month-end observation of each calendar year, before that month's return, and allows weights to drift between rebalances. Starting wealth is 1.00 for maximum-drawdown calculations.
+
+On the full 59-return course-supplied sample, the previous monthly-rebalanced candidate result was 6.637459% arithmetic return, 11.170487% volatility, and -21.233015% maximum drawdown. The corrected annual-rebalanced candidate result is 6.690106%, 11.111523%, and -21.062096%. The benchmark changed from 6.259082%, 12.333546%, and -23.763318% to 6.333542%, 12.348508%, and -23.800905%.
+
+These results are gross historical sample estimates and do not change the 6.58% candidate or 6.80% benchmark classroom expected-return assumptions. Illustrative transaction-cost sensitivities and dynamic mandate evidence are documented in `final-financial-repair.md` and `portfolio-sensitivity-results.json`.
+
+## 5. Date discipline and DGS10 treatment
 
 The application and manifest retain separate date fields:
 
